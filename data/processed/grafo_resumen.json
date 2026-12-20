@@ -1,0 +1,16 @@
+{
+  "fuente": "murcia-261219_osm.pbf",
+  "vias_para_coches": 72957,
+  "vias_con_maxspeed_de_osm": 5897,
+  "vias_con_velocidad_por_defecto": 67060,
+  "vertices_n": 102872,
+  "arcos_a": 237092,
+  "tramos": 142774,
+  "tramos_descartados": {
+    "lazo (empieza y acaba en el mismo vértice)": 87
+  },
+  "grado_medio_salida": 2.305,
+  "a_entre_n_cuadrado": 2.240384366908207e-05,
+  "hospitales_osm": 31,
+  "municipios_con_centro": 45
+}

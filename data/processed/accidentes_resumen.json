@@ -1,0 +1,46 @@
+{
+  "accidentes_murcia_2024": 3922,
+  "interurbanos": 770,
+  "urbanos": 3152,
+  "interurbanos_por_gravedad": {
+    "1": 52,
+    "2": 75,
+    "3": 643
+  },
+  "interurbanos_situados": 664,
+  "interurbanos_situados_por_gravedad": {
+    "1": 42,
+    "2": 66,
+    "3": 556
+  },
+  "porcentaje_situados": 86.2,
+  "metodos": {
+    "pk_interpolado+misma_carretera": 587,
+    "pk_extremo+misma_carretera": 28,
+    "pk_interpolado+mas_cercano": 49,
+    "sin_carretera_o_km": 29,
+    "carretera_sin_pk_ign": 42,
+    "hueco_entre_pk": 16,
+    "pk_incoherentes": 6,
+    "km_fuera_de_rango_ign": 12,
+    "pk_interpolado+sin_vertice": 1
+  },
+  "dist_m_vertice": {
+    "mediana": 113.2,
+    "p90": 740.4,
+    "max": 3698.3
+  },
+  "dist_via_m_misma_carretera": {
+    "mediana": 16.5,
+    "max": 149.3
+  },
+  "vertices_distintos_con_accidente": 548,
+  "urbanos_sin_municipio": 2,
+  "parametros": {
+    "tolerancia_extremo_km": 1.0,
+    "hueco_max_km": 3.0,
+    "dist_via_m": 150.0,
+    "paso_trazado_m": 25.0,
+    "dist_max_m": 500.0
+  }
+}

@@ -1,0 +1,32 @@
+osm_tipo,osm_id,nombre,lat,lon,emergency
+n,8661142191,Policlínica Águilas,37.4037285,-1.5896641,
+n,10845619771,Centro de Salud Francisco Palao Molina,38.6127194,-1.1258927,
+n,11763152218,Center of Medical Specialties,38.4734694,-1.3326647,
+n,11763152219,Centro De Salud Mental De Jumilla,38.4735543,-1.3330247,
+r,3153303,Hospital General Universitario Rafael Méndez,37.6447908,-1.7348977,yes
+w,27894003,Hospital HLA La Vega,37.9929033,-1.1335240,
+w,28445357,Hospital Quirón Murcia,37.9781454,-1.1194527,
+w,28445597,Hospital General Universitario Reina Sofía,37.9827278,-1.1208931,yes
+w,28456494,Hospital Clínico Universitario Virgen de la Arrixaca,37.9329028,-1.1626408,yes
+w,28514786,Clinica HLA Belén,37.9988396,-1.1305218,
+w,48979261,Hospital Ribera CMV Caridad,37.6151895,-0.9877082,
+w,136325797,Hospital Román Alberca,37.9427153,-1.1670862,
+w,165395680,Hospital Virgen del Alcazar,37.6695655,-1.6958677,
+w,172926945,Hospital Virgen del Castillo,38.6157556,-1.1079027,yes
+w,221251477,Hospital General Universitario Sta. María del Rosell,37.6086122,-0.9764022,yes
+w,224271124,Hospital Perpetuo Socorro 2,37.6082066,-0.9915910,
+w,224271127,Hospital Perpetuo Socorro,37.6143259,-0.9969588,yes
+w,224834593,Santo y Real Hospital de Caridad,37.6261059,-0.9946333,
+w,225741930,Centro de Rehabilitación de Salud Mental de Cartagena,37.6106342,-0.9769183,
+w,234124256,Hospital General Universitario Los Arcos del Mar Menor,37.8182913,-0.8593800,yes
+w,235662267,Hospital Comarcal del Noroeste,38.1037476,-1.8673833,yes
+w,265761527,Hospital de Molina,38.0597684,-1.2148721,
+w,296661857,Hospital General Universitario Santa Lucía,37.6012912,-0.9616387,yes
+w,303005581,Hospital de la Vega Lorenzo Guirao,38.2294152,-1.4088590,yes
+w,543171365,Hospital Mesa del Castillo,37.9693903,-1.1281149,no
+w,655356742,Centro Sociosanitario 'Cristo de los Mineros',37.6383029,-0.9047930,
+w,749170591,Hospital General Universitario Morales Meseguer,37.9946591,-1.1294738,yes
+w,749626387,,38.0007840,-1.1407225,
+w,1449646398,Centro de Salud de Algezares,37.9452082,-1.1142029,
+w,1459077449,Hospital Virgen del Alcázar,37.4033738,-1.5960494,
+w,1564542999,Cruz Roja,37.4020680,-1.5917300,

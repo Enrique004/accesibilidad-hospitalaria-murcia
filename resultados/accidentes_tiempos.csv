@@ -1,0 +1,665 @@
+id,gravedad,carretera,km,vertice,tiempo_min,area_hospital,hospital
+66436,3,RM-413,3.4,21955,20.71,6,HGU J.M. Morales Meseguer
+66437,3,RM-423,25.2,2392,22.89,6,HGU J.M. Morales Meseguer
+66439,2,RM-423,24.35,2391,22.91,6,HGU J.M. Morales Meseguer
+66440,2,RM-A7,1.9,2172,20.59,6,HGU J.M. Morales Meseguer
+66441,2,RM-410,1.1,92699,25.07,6,HGU J.M. Morales Meseguer
+66442,3,RM-413,1.2,21958,19.21,6,HGU J.M. Morales Meseguer
+66443,3,RM-414,11.0,1738,15.51,6,HGU J.M. Morales Meseguer
+66444,3,RM-414,4.0,36146,11.28,6,HGU J.M. Morales Meseguer
+66445,3,RM-A29,2.62,47524,21.68,6,HGU J.M. Morales Meseguer
+66447,3,RM-A6,1.349,48939,20.49,6,HGU J.M. Morales Meseguer
+66451,3,RM-412,6.144,21824,18.59,6,HGU J.M. Morales Meseguer
+66454,2,N-301,359.361,79188,4.96,9,Hospital de la Vega Lorenzo Guirao
+66460,3,RM-B17,4.1,82723,4.19,9,Hospital de la Vega Lorenzo Guirao
+66461,2,RM-A10,17.3,47592,18.43,9,Hospital de la Vega Lorenzo Guirao
+66467,3,A-33,8.5,100276,10.41,9,Hospital de la Vega Lorenzo Guirao
+66468,3,RM-A10,20.383,46756,17.24,9,Hospital de la Vega Lorenzo Guirao
+66469,3,RM-333,2.108,48419,26.36,3,Hospital Rafael Méndez
+66470,1,RM-D14,8.0,41837,30.02,3,Hospital Rafael Méndez
+66471,3,RM-11,31.3,29902,26.27,3,Hospital Rafael Méndez
+66472,3,RM-11,33.0,29903,25.02,3,Hospital Rafael Méndez
+66473,1,RM-332,62.8,55980,21.94,3,Hospital Rafael Méndez
+66474,3,RM-11,33.3,29903,25.02,3,Hospital Rafael Méndez
+66475,3,RM-D14,0.05,48397,25.00,3,Hospital Rafael Méndez
+66476,3,RM-D14,3.8,48144,27.81,3,Hospital Rafael Méndez
+66477,3,AP-7,879.807,3775,23.53,3,Hospital Rafael Méndez
+66478,3,RM-11,32.1,29902,26.27,3,Hospital Rafael Méndez
+66479,3,RM-D14,3.435,63330,27.52,3,Hospital Rafael Méndez
+66480,3,RM-11,33.2,29903,25.02,3,Hospital Rafael Méndez
+66482,3,RM-D14,1.1,48396,25.86,3,Hospital Rafael Méndez
+66582,3,RM-D14,2.2,29798,26.77,3,Hospital Rafael Méndez
+66593,3,RM-D14,3.437,63330,27.52,3,Hospital Rafael Méndez
+66594,3,RM-D14,4.85,48139,28.53,3,Hospital Rafael Méndez
+66599,3,RM-15,14.317,2427,16.12,1,HCU Virgen de la Arrixaca
+66600,3,RM-15,15.3,44698,18.31,1,HCU Virgen de la Arrixaca
+66603,3,MU-30,2.178,32339,2.64,1,HCU Virgen de la Arrixaca
+66604,3,RM-15,1.4,44696,14.89,1,HCU Virgen de la Arrixaca
+66605,3,A-7,580.575,19532,8.75,1,HCU Virgen de la Arrixaca
+66606,3,RM-C1,2.817,94578,9.90,1,HCU Virgen de la Arrixaca
+66607,3,A-7,579.997,4259,11.03,1,HCU Virgen de la Arrixaca
+66608,2,MU-30,1.5,29931,4.65,1,HCU Virgen de la Arrixaca
+66609,2,A-7,578.0,11526,7.73,1,HCU Virgen de la Arrixaca
+66612,3,MU-30,4.0,17555,2.75,1,HCU Virgen de la Arrixaca
+66623,2,MU-30,3.65,20527,2.17,1,HCU Virgen de la Arrixaca
+66633,3,A-7,578.0,11526,7.73,1,HCU Virgen de la Arrixaca
+66634,3,RM-15,1.383,44696,14.89,1,HCU Virgen de la Arrixaca
+66641,3,RM-531,12.1,100529,13.44,6,HGU J.M. Morales Meseguer
+66642,3,RM-533,8.5,74654,12.81,6,HGU J.M. Morales Meseguer
+66643,2,RM-533,8.4,74654,12.81,6,HGU J.M. Morales Meseguer
+66646,3,N-344,9.1,74624,9.99,6,HGU J.M. Morales Meseguer
+66656,3,N-344,9.555,2262,9.72,6,HGU J.M. Morales Meseguer
+66657,3,N-344,9.144,99274,9.97,6,HGU J.M. Morales Meseguer
+66658,3,RM-533,9.418,91200,12.46,6,HGU J.M. Morales Meseguer
+66660,1,A-7,597.8,3630,19.55,1,HCU Virgen de la Arrixaca
+66661,3,A-7,595.252,18877,18.29,1,HCU Virgen de la Arrixaca
+66663,3,RM-608,0.761,96335,21.41,1,HCU Virgen de la Arrixaca
+66666,3,A-7,596.322,18878,17.82,1,HCU Virgen de la Arrixaca
+66667,3,A-7,596.0,30033,17.17,1,HCU Virgen de la Arrixaca
+66669,3,A-7,597.4,30032,17.93,1,HCU Virgen de la Arrixaca
+66670,3,A-7,597.8,3630,19.55,1,HCU Virgen de la Arrixaca
+66672,3,RM-E10,1.732,96299,21.40,1,HCU Virgen de la Arrixaca
+66676,3,RM-2,1.654,2913,22.50,1,HCU Virgen de la Arrixaca
+66677,3,RM-E24,0.85,96370,24.48,2,HGU Santa María del Rosell
+66678,3,RM-515,25.95,96052,22.23,1,HCU Virgen de la Arrixaca
+66679,3,RM-515,20.452,61890,25.83,1,HCU Virgen de la Arrixaca
+66680,3,RM-515,23.9,96005,24.06,1,HCU Virgen de la Arrixaca
+66682,2,A-7,603.0,60384,23.86,3,Hospital Rafael Méndez
+66683,3,A-7,603.2,60384,23.86,3,Hospital Rafael Méndez
+66684,3,A-7,597.3,30032,17.93,1,HCU Virgen de la Arrixaca
+66685,3,RM-2,0.742,71688,20.67,1,HCU Virgen de la Arrixaca
+66692,3,RM-603,21.441,96778,16.89,1,HCU Virgen de la Arrixaca
+66693,3,RM-2,6.8,29940,23.72,1,HCU Virgen de la Arrixaca
+66694,3,A-7,595.9,30033,17.17,1,HCU Virgen de la Arrixaca
+66706,2,RM-603,16.5,96619,13.78,1,HCU Virgen de la Arrixaca
+66712,3,RM-554,1.896,5919,12.67,6,HGU J.M. Morales Meseguer
+66713,3,RM-554,4.381,6157,14.53,6,HGU J.M. Morales Meseguer
+66714,3,T-554,0.1,51670,13.13,6,HGU J.M. Morales Meseguer
+66715,3,RM-530,2.728,98472,16.26,6,HGU J.M. Morales Meseguer
+66721,2,RM-554,1.323,5915,12.40,6,HGU J.M. Morales Meseguer
+66722,3,RM-F17,2.09,12769,12.61,7,HGU Reina Sofía
+66723,3,RM-F17,1.412,6422,13.12,7,HGU Reina Sofía
+66725,3,RM-F17,1.315,6421,13.19,7,HGU Reina Sofía
+66726,3,RM-F17,1.9,79507,12.78,7,HGU Reina Sofía
+66732,2,RM-F52,1.644,10676,12.25,7,HGU Reina Sofía
+66736,3,RM-F17,0.9,12586,13.42,7,HGU Reina Sofía
+66737,3,A-30,109.5,6347,7.74,9,Hospital de la Vega Lorenzo Guirao
+66738,2,A-33,2.5,58404,8.81,9,Hospital de la Vega Lorenzo Guirao
+66739,3,A-33,3.5,57183,9.09,9,Hospital de la Vega Lorenzo Guirao
+66740,3,A-33,4.132,57182,9.13,9,Hospital de la Vega Lorenzo Guirao
+66741,3,A-30,110.0,6347,7.74,9,Hospital de la Vega Lorenzo Guirao
+66744,3,RM-15,42.136,43057,12.04,4,Hospital Comarcal del Noroeste
+66745,3,RM-15,39.0,43050,20.24,4,Hospital Comarcal del Noroeste
+66748,3,RM-15,40.711,43088,12.74,4,Hospital Comarcal del Noroeste
+66750,3,RM-15,38.8,43050,20.24,4,Hospital Comarcal del Noroeste
+66752,1,RM-714,43.5,92087,16.56,4,Hospital Comarcal del Noroeste
+66753,3,RM-714,40.943,2973,18.45,4,Hospital Comarcal del Noroeste
+66754,2,RM-714,36.2,2977,15.75,9,Hospital de la Vega Lorenzo Guirao
+66755,3,RM-B11,1.3,3765,13.93,1,HCU Virgen de la Arrixaca
+66756,3,RM-730,4.097,78692,5.47,4,Hospital Comarcal del Noroeste
+66757,1,RM-730,31.1,16850,23.75,4,Hospital Comarcal del Noroeste
+66758,3,T-730,2.3,34859,2.29,4,Hospital Comarcal del Noroeste
+66760,3,RM-730,17.2,98407,13.55,4,Hospital Comarcal del Noroeste
+66761,2,RM-703,0.3,3075,11.30,4,Hospital Comarcal del Noroeste
+66762,3,RM-15,61.0,28815,6.42,4,Hospital Comarcal del Noroeste
+66763,3,RM-517,4.5,97527,1.60,4,Hospital Comarcal del Noroeste
+66764,3,RM-B24,2.681,16858,26.40,4,Hospital Comarcal del Noroeste
+66765,2,RM-510,9.58,94183,19.83,4,Hospital Comarcal del Noroeste
+66767,3,RM-730,0.8,20462,4.07,4,Hospital Comarcal del Noroeste
+66773,3,RM-F36,8.684,76156,7.05,2,HGU Santa María del Rosell
+66790,3,A-30,189.85,80771,6.75,2,HGU Santa Lucía
+66792,3,RM-F35,22.245,10061,3.79,2,HGU Santa María del Rosell
+66804,2,RM-F35,13.2,75299,10.79,8,HGU Los Arcos del Mar Menor
+66818,3,CT-34,3.1,102275,4.49,2,HGU Santa Lucía
+66819,3,N-301,430.838,12091,10.77,2,HGU Santa María del Rosell
+66821,3,RM-E22,12.65,85279,17.80,2,HGU Santa María del Rosell
+66834,3,RM-F35,22.106,10061,3.79,2,HGU Santa María del Rosell
+66838,3,RM-F35,22.2,10061,3.79,2,HGU Santa María del Rosell
+66839,3,AP-7,810.6,82700,7.99,2,HGU Santa María del Rosell
+66840,2,RM-E35,0.1,98882,18.92,2,HGU Santa María del Rosell
+66843,3,RM-F36,10.691,75451,5.43,2,HGU Santa María del Rosell
+66859,1,RM-F46,1.3,37198,5.18,2,HGU Santa Lucía
+66881,3,RM-F36,11.35,75450,4.95,2,HGU Santa María del Rosell
+66884,2,CT-34,0.536,82847,9.44,2,HGU Santa María del Rosell
+66889,3,RM-332,1.73,137,5.55,2,HGU Santa María del Rosell
+66892,2,RM-314,1.8,24842,13.34,2,HGU Santa Lucía
+66900,3,RM-F35,14.628,37489,10.54,2,HGU Santa María del Rosell
+66911,3,RM-F36,5.216,33523,10.47,2,HGU Santa María del Rosell
+66912,2,AP-7,810.0,82709,11.25,2,HGU Santa María del Rosell
+66914,3,RM-12,16.206,102265,18.92,2,HGU Santa María del Rosell
+66922,3,RM-F36,3.1,76179,12.08,2,HGU Santa María del Rosell
+66931,3,N-301,435.864,78058,8.88,2,HGU Santa María del Rosell
+66934,3,RM-F39,1.805,8159,5.46,2,HGU Santa María del Rosell
+66935,3,A-30,189.078,588,3.02,2,HGU Santa María del Rosell
+66939,3,RM-311,12.0,33661,8.40,2,HGU Santa María del Rosell
+66943,3,RM-311,13.174,75472,7.67,2,HGU Santa María del Rosell
+66950,3,RM-F35,14.752,37489,10.54,2,HGU Santa María del Rosell
+66951,3,RM-F41,3.895,37468,4.58,2,HGU Santa María del Rosell
+66955,3,CT-34,7.0,8131,7.85,2,HGU Santa Lucía
+66965,3,RM-F36,11.605,10056,5.10,2,HGU Santa María del Rosell
+66977,3,RM-F36,10.0,61134,5.65,2,HGU Santa María del Rosell
+66981,2,RM-F36,4.2,7913,11.14,2,HGU Santa María del Rosell
+66995,3,RM-602,5.94,12097,9.36,2,HGU Santa María del Rosell
+66996,3,CT-32,3.2,82801,6.29,2,HGU Santa María del Rosell
+67001,3,AP-7,800.719,7919,6.98,2,HGU Santa María del Rosell
+67029,2,T-312-1,2.8,8174,9.00,2,HGU Santa María del Rosell
+67030,3,RM-F43,4.275,49010,11.99,2,HGU Santa María del Rosell
+67045,3,A-30,190.5,12100,2.25,2,HGU Santa María del Rosell
+67047,3,RM-12,12.35,62544,13.99,2,HGU Santa María del Rosell
+67053,2,RM-332,18.0,83519,15.62,2,HGU Santa María del Rosell
+67054,3,RM-E22,18.5,61674,21.82,2,HGU Santa María del Rosell
+67062,3,N-332,6.2,76378,5.49,2,HGU Santa Lucía
+67071,1,RM-12,17.1,72535,16.71,2,HGU Santa María del Rosell
+67075,3,N-332,30.2,68442,3.58,8,HGU Los Arcos del Mar Menor
+67087,3,RM-12,1.597,41897,9.32,2,HGU Santa María del Rosell
+67096,3,RM-332,6.03,98929,8.14,2,HGU Santa María del Rosell
+67097,3,RM-F15,3.188,73593,10.71,2,HGU Santa María del Rosell
+67100,3,RM-E22,10.1,83225,15.59,2,HGU Santa María del Rosell
+67103,3,RM-12,13.3,84063,14.29,2,HGU Santa María del Rosell
+67105,3,RM-F54,6.9,2110,16.61,2,HGU Santa María del Rosell
+67116,3,RM-F43,5.9,39899,12.46,2,HGU Santa María del Rosell
+67130,3,N-332,15.148,39640,9.74,2,HGU Santa María del Rosell
+67144,3,RM-605,1.117,20908,6.12,2,HGU Santa María del Rosell
+67174,2,N-332,5.7,83927,8.79,2,HGU Santa Lucía
+67199,2,RM-605,6.7,76577,9.86,2,HGU Santa María del Rosell
+67201,3,RM-F35,19.5,73761,5.71,2,HGU Santa María del Rosell
+67228,3,RM-332,22.842,83534,18.57,2,HGU Santa María del Rosell
+67229,3,RM-F35,14.643,37489,10.54,2,HGU Santa María del Rosell
+67232,3,RM-F35,22.255,10061,3.79,2,HGU Santa María del Rosell
+67233,3,RM-332,18.656,83520,16.39,2,HGU Santa María del Rosell
+67235,3,CT-34,0.5,82847,9.44,2,HGU Santa María del Rosell
+67243,3,CT-32,3.819,82801,6.29,2,HGU Santa María del Rosell
+67269,3,RM-332,11.444,69095,11.81,2,HGU Santa María del Rosell
+67304,3,RM-314,1.517,24842,13.34,2,HGU Santa Lucía
+67305,1,RM-12,9.0,84135,11.42,2,HGU Santa María del Rosell
+67306,3,N-332,4.3,12063,3.23,2,HGU Santa Lucía
+67314,3,RM-F36,12.2,8707,4.33,2,HGU Santa María del Rosell
+67327,3,RM-E22,9.696,83225,15.59,2,HGU Santa María del Rosell
+67334,2,AP-7,814.554,10240,6.65,2,HGU Santa María del Rosell
+67360,3,RM-F37,4.8,67732,6.23,2,HGU Santa María del Rosell
+67367,3,RM-F28,11.4,15558,9.60,8,HGU Los Arcos del Mar Menor
+67377,3,RM-15,49.3,51173,11.69,4,Hospital Comarcal del Noroeste
+67379,3,RM-517,0.9,38388,4.82,4,Hospital Comarcal del Noroeste
+67382,3,RM-B16,1.296,28563,7.31,4,Hospital Comarcal del Noroeste
+67385,2,RM-B16,0.6,59248,6.65,4,Hospital Comarcal del Noroeste
+67386,3,RM-B20,10.594,48075,11.47,4,Hospital Comarcal del Noroeste
+67392,3,RM-B20,0.2,73360,7.95,4,Hospital Comarcal del Noroeste
+67396,1,RM-533,6.892,2410,13.01,6,HGU J.M. Morales Meseguer
+67397,3,RM-533,4.463,47021,14.22,6,HGU J.M. Morales Meseguer
+67402,1,RM-532,0.9,62243,2.30,9,Hospital de la Vega Lorenzo Guirao
+67403,3,N-301,357.4,92754,3.80,9,Hospital de la Vega Lorenzo Guirao
+67404,3,A-30,102.3,6464,6.31,9,Hospital de la Vega Lorenzo Guirao
+67417,3,A-30,99.75,6469,4.23,9,Hospital de la Vega Lorenzo Guirao
+67432,3,N-301,357.0,81056,3.54,9,Hospital de la Vega Lorenzo Guirao
+67433,3,A-30,101.5,6464,6.31,9,Hospital de la Vega Lorenzo Guirao
+67440,3,A-30,86.418,2868,6.91,9,Hospital de la Vega Lorenzo Guirao
+67443,3,A-30,103.3,6465,4.57,9,Hospital de la Vega Lorenzo Guirao
+67444,2,RM-512,2.5,61732,1.04,9,Hospital de la Vega Lorenzo Guirao
+67452,3,A-30,95.406,60952,4.15,9,Hospital de la Vega Lorenzo Guirao
+67457,3,A-30,92.3,30004,7.68,9,Hospital de la Vega Lorenzo Guirao
+67459,1,A-30,90.8,30004,7.68,9,Hospital de la Vega Lorenzo Guirao
+67460,3,T-423,5.434,36192,19.56,6,HGU J.M. Morales Meseguer
+67461,3,RM-423,8.377,98287,12.36,6,HGU J.M. Morales Meseguer
+67462,3,RM-423,12.5,6359,15.21,6,HGU J.M. Morales Meseguer
+67463,1,RM-411,12.35,46829,19.34,6,HGU J.M. Morales Meseguer
+67464,3,RM-A5,1.8,48825,15.37,6,HGU J.M. Morales Meseguer
+67465,3,RM-A17,2.6,46660,20.11,6,HGU J.M. Morales Meseguer
+67466,2,RM-423,8.85,101126,12.87,6,HGU J.M. Morales Meseguer
+67467,1,RM-423,9.0,101126,12.87,6,HGU J.M. Morales Meseguer
+67468,3,RM-423,10.0,98282,13.45,6,HGU J.M. Morales Meseguer
+67469,3,RM-423,22.024,2390,21.43,6,HGU J.M. Morales Meseguer
+67470,3,A-30,171.1,83254,12.47,2,HGU Santa María del Rosell
+67471,3,RM-E21,1.6,75218,9.85,2,HGU Santa María del Rosell
+67472,2,RM-602,15.9,70100,14.03,2,HGU Santa María del Rosell
+67473,3,RM-2,26.798,102028,15.84,2,HGU Santa María del Rosell
+67477,3,RM-602,14.04,5928,13.56,2,HGU Santa María del Rosell
+67478,3,RM-2,15.5,83332,21.55,2,HGU Santa María del Rosell
+67479,3,RM-602,19.228,70097,16.53,2,HGU Santa María del Rosell
+67480,3,RM-515,18.02,61887,26.26,1,HCU Virgen de la Arrixaca
+67481,1,RM-602,16.2,70099,15.13,2,HGU Santa María del Rosell
+67482,3,RM-E12,3.053,87332,15.58,1,HCU Virgen de la Arrixaca
+67492,1,RM-E15,4.6,10616,18.38,2,HGU Santa María del Rosell
+67494,1,RM-E11,8.7,96528,25.19,2,HGU Santa María del Rosell
+67495,3,RM-602,18.5,70120,16.09,2,HGU Santa María del Rosell
+67496,3,AP-7,822.5,1653,10.36,2,HGU Santa María del Rosell
+67505,3,A-33,31.4,42319,16.23,5,Hospital Virgen del Castillo
+67506,3,RM-427,3.139,46724,19.23,5,Hospital Virgen del Castillo
+67507,3,A-33,30.8,67047,21.49,9,Hospital de la Vega Lorenzo Guirao
+67509,3,RM-404,25.8,10840,18.30,5,Hospital Virgen del Castillo
+67510,3,N-344,65.9,2810,19.33,5,Hospital Virgen del Castillo
+67511,3,A-33,22.4,86756,17.26,9,Hospital de la Vega Lorenzo Guirao
+67516,3,RM-403,2.071,47334,19.38,5,Hospital Virgen del Castillo
+67517,1,A-33,34.0,67045,18.68,5,Hospital Virgen del Castillo
+67518,1,N-344,68.25,2814,19.03,5,Hospital Virgen del Castillo
+67519,1,N-344,78.0,2840,12.73,5,Hospital Virgen del Castillo
+67520,1,A-33,36.85,84227,13.99,5,Hospital Virgen del Castillo
+67521,3,A-33,17.3,57178,17.02,9,Hospital de la Vega Lorenzo Guirao
+67522,2,N-344,65.5,47487,17.76,5,Hospital Virgen del Castillo
+67533,3,RM-428,13.1,47212,26.57,5,Hospital Virgen del Castillo
+67534,3,N-344,61.8,46720,16.46,5,Hospital Virgen del Castillo
+67535,3,A-33,44.853,84230,11.67,5,Hospital Virgen del Castillo
+67536,3,N-344,70.1,29920,17.75,5,Hospital Virgen del Castillo
+67537,3,RM-714,6.9,70617,16.73,9,Hospital de la Vega Lorenzo Guirao
+67538,3,A-7,587.6,17306,12.90,1,HCU Virgen de la Arrixaca
+67539,3,A-7,594.0,3622,15.81,1,HCU Virgen de la Arrixaca
+67540,3,A-7,594.2,17831,18.86,1,HCU Virgen de la Arrixaca
+67541,1,RM-604,0.4,18698,15.64,1,HCU Virgen de la Arrixaca
+67542,3,RM-C2,27.065,17134,15.54,1,HCU Virgen de la Arrixaca
+67543,3,A-7,593.6,3623,16.58,1,HCU Virgen de la Arrixaca
+67544,3,A-7,591.1,17883,13.66,1,HCU Virgen de la Arrixaca
+67545,1,A-7,586.75,17885,11.46,1,HCU Virgen de la Arrixaca
+67546,3,A-7,591.517,3616,14.93,1,HCU Virgen de la Arrixaca
+67547,3,A-7,588.51,19544,16.43,1,HCU Virgen de la Arrixaca
+67548,3,RM-621,0.7,37561,6.47,3,Hospital Rafael Méndez
+67550,1,RM-620,13.5,38343,17.86,3,Hospital Rafael Méndez
+67552,3,RM-D11,2.6,54968,3.06,3,Hospital Rafael Méndez
+67553,3,RM-D11,3.3,63254,2.49,3,Hospital Rafael Méndez
+67554,3,RM-11,1.6,71002,4.93,3,Hospital Rafael Méndez
+67557,3,A-7,639.5,44076,6.76,3,Hospital Rafael Méndez
+67558,3,RM-621,10.0,93672,12.69,3,Hospital Rafael Méndez
+67559,3,RM-D11,3.72,37685,2.48,3,Hospital Rafael Méndez
+67560,3,RM-D3,3.609,54506,12.83,3,Hospital Rafael Méndez
+67562,3,RM-D10,10.8,33724,6.79,3,Hospital Rafael Méndez
+67564,3,RM-D10,5.1,59966,9.13,3,Hospital Rafael Méndez
+67567,3,RM-D7,5.575,60072,9.76,3,Hospital Rafael Méndez
+67573,3,RM-11,3.148,71004,7.28,3,Hospital Rafael Méndez
+67575,3,RM-11,10.0,30299,17.03,3,Hospital Rafael Méndez
+67576,3,A-7,622.1,54502,12.97,3,Hospital Rafael Méndez
+67577,3,RM-620,2.456,44317,11.72,3,Hospital Rafael Méndez
+67578,3,RM-620,7.96,48867,14.09,3,Hospital Rafael Méndez
+67579,3,RM-701,11.3,63336,15.13,3,Hospital Rafael Méndez
+67580,3,A-7,641.236,44056,5.87,3,Hospital Rafael Méndez
+67582,3,RM-11,5.5,2963,9.34,3,Hospital Rafael Méndez
+67583,3,RM-D10,11.8,37923,6.62,3,Hospital Rafael Méndez
+67584,3,A-7,627.6,30056,10.22,3,Hospital Rafael Méndez
+67586,3,RM-711,47.526,55857,8.43,3,Hospital Rafael Méndez
+67587,3,A-7,630.2,60316,9.68,3,Hospital Rafael Méndez
+67593,3,RM-D8,3.624,82466,12.88,3,Hospital Rafael Méndez
+67597,3,RM-711,17.407,99732,16.73,4,Hospital Comarcal del Noroeste
+67598,3,RM-11,1.9,71002,4.93,3,Hospital Rafael Méndez
+67599,3,A-7,637.0,1,4.26,3,Hospital Rafael Méndez
+67600,2,RM-D8,6.27,44194,15.30,3,Hospital Rafael Méndez
+67601,3,A-7,621.045,60322,17.70,3,Hospital Rafael Méndez
+67602,3,A-7,620.986,60322,17.70,3,Hospital Rafael Méndez
+67605,3,RM-621,0.729,37561,6.47,3,Hospital Rafael Méndez
+67606,3,RM-C14,3.5,62164,22.04,3,Hospital Rafael Méndez
+67607,2,RM-701,2.0,83451,7.98,3,Hospital Rafael Méndez
+67609,1,RM-11,12.5,28339,13.17,3,Hospital Rafael Méndez
+67610,3,RM-11,7.3,2964,12.75,3,Hospital Rafael Méndez
+67611,3,RM-C15,3.2,33811,9.46,3,Hospital Rafael Méndez
+67612,3,RM-11,12.6,28339,13.17,3,Hospital Rafael Méndez
+67615,3,AP-7,860.006,10712,29.10,2,HGU Santa María del Rosell
+67617,3,RM-11,3.2,71004,7.28,3,Hospital Rafael Méndez
+67619,1,RM-11,13.9,28349,13.71,3,Hospital Rafael Méndez
+67620,3,RM-D20,9.2,55903,29.61,3,Hospital Rafael Méndez
+67621,3,RM-11,3.2,71004,7.28,3,Hospital Rafael Méndez
+67623,3,A-7,640.0,38118,2.40,3,Hospital Rafael Méndez
+67624,3,RM-D10,9.4,59974,7.27,3,Hospital Rafael Méndez
+67625,3,A-7,623.0,60331,18.61,3,Hospital Rafael Méndez
+67627,3,RM-620,18.1,38317,20.52,3,Hospital Rafael Méndez
+67628,3,RM-D7,5.6,56947,9.81,3,Hospital Rafael Méndez
+67629,3,RM-D7,0.6,54139,7.27,3,Hospital Rafael Méndez
+67630,2,RM-711,36.2,55884,15.93,3,Hospital Rafael Méndez
+67631,3,A-7,620.709,60322,17.70,3,Hospital Rafael Méndez
+67632,3,RM-620,7.1,55706,13.48,3,Hospital Rafael Méndez
+67633,3,RM-11,3.2,71004,7.28,3,Hospital Rafael Méndez
+67637,3,RM-11,1.817,71002,4.93,3,Hospital Rafael Méndez
+67640,3,RM-D11,2.5,54968,3.06,3,Hospital Rafael Méndez
+67641,1,A-7,647.25,57482,8.63,3,Hospital Rafael Méndez
+67642,2,RM-621,9.527,93667,12.34,3,Hospital Rafael Méndez
+67643,3,RM-D7,2.835,37754,7.67,3,Hospital Rafael Méndez
+67646,3,RM-D3,4.153,56678,13.26,3,Hospital Rafael Méndez
+67647,3,RM-D11,6.675,62511,4.68,3,Hospital Rafael Méndez
+67648,3,A-7,628.624,24373,15.89,3,Hospital Rafael Méndez
+67651,3,RM-711,39.2,55871,13.35,3,Hospital Rafael Méndez
+67652,3,RM-620,14.896,38337,18.73,3,Hospital Rafael Méndez
+67653,3,RM-D10,3.241,44965,9.88,3,Hospital Rafael Méndez
+67654,3,RM-11,1.788,71002,4.93,3,Hospital Rafael Méndez
+67657,3,RM-11,5.5,2963,9.34,3,Hospital Rafael Méndez
+67659,3,A-30,124.218,93383,14.36,9,Hospital de la Vega Lorenzo Guirao
+67661,3,RM-B33,2.18,5656,11.94,6,HGU J.M. Morales Meseguer
+67663,3,RM-B33,2.162,5656,11.94,6,HGU J.M. Morales Meseguer
+67664,3,RM-B33,1.37,88176,11.21,6,HGU J.M. Morales Meseguer
+67665,3,RM-554,0.48,91646,11.85,6,HGU J.M. Morales Meseguer
+67666,3,RM-B33,0.073,2417,10.01,6,HGU J.M. Morales Meseguer
+67667,3,RM-332,31.0,4057,23.28,2,HGU Santa María del Rosell
+67669,3,RM-332,38.656,42352,24.41,2,HGU Santa María del Rosell
+67670,3,RM-332,30.1,4061,22.95,2,HGU Santa María del Rosell
+67673,2,RM-D6,3.14,74700,26.90,2,HGU Santa María del Rosell
+67674,3,RM-D4,1.8,75539,20.35,3,Hospital Rafael Méndez
+67675,3,RM-E22,18.45,61674,21.82,2,HGU Santa María del Rosell
+67676,3,AP-7,854.4,75417,29.96,2,HGU Santa María del Rosell
+67680,3,RM-3,13.3,30120,25.76,3,Hospital Rafael Méndez
+67681,3,RM-E22,18.316,61674,21.82,2,HGU Santa María del Rosell
+67682,3,RM-332,47.05,44114,29.54,2,HGU Santa María del Rosell
+67683,3,RM-D21,6.748,55929,33.75,2,HGU Santa María del Rosell
+67688,3,A-30,128.0,89870,16.09,9,Hospital de la Vega Lorenzo Guirao
+67691,3,A-30,124.38,93384,14.38,9,Hospital de la Vega Lorenzo Guirao
+67694,3,RM-A5,11.1,2192,8.67,6,HGU J.M. Morales Meseguer
+67699,3,A-30,128.437,89849,16.53,9,Hospital de la Vega Lorenzo Guirao
+67702,2,RM-A5,5.0,48830,13.09,6,HGU J.M. Morales Meseguer
+67703,2,A-30,121.1,89865,13.39,9,Hospital de la Vega Lorenzo Guirao
+67705,3,A-30,128.0,89870,16.09,9,Hospital de la Vega Lorenzo Guirao
+67707,3,N-301,381.0,12345,10.07,6,HGU J.M. Morales Meseguer
+67711,3,A-30,132.121,89871,15.18,1,HCU Virgen de la Arrixaca
+67712,3,A-30,126.5,94099,15.35,9,Hospital de la Vega Lorenzo Guirao
+67713,3,A-30,126.0,94100,15.29,9,Hospital de la Vega Lorenzo Guirao
+67716,3,A-30,130.0,89840,12.74,1,HCU Virgen de la Arrixaca
+67718,3,A-30,120.0,89866,11.89,9,Hospital de la Vega Lorenzo Guirao
+67719,3,A-30,125.9,94100,15.29,9,Hospital de la Vega Lorenzo Guirao
+67721,3,A-30,126.7,94099,15.35,9,Hospital de la Vega Lorenzo Guirao
+67723,2,RM-A5,9.4,29434,11.67,6,HGU J.M. Morales Meseguer
+67725,3,RM-B33,0.1,2417,10.01,6,HGU J.M. Morales Meseguer
+67727,3,N-301,379.8,12158,11.32,6,HGU J.M. Morales Meseguer
+67728,3,A-30,128.3,89849,16.53,9,Hospital de la Vega Lorenzo Guirao
+67733,3,RM-411,5.28,5887,15.11,6,HGU J.M. Morales Meseguer
+67734,3,A-30,128.0,89870,16.09,9,Hospital de la Vega Lorenzo Guirao
+67736,3,A-30,125.559,94100,15.29,9,Hospital de la Vega Lorenzo Guirao
+67738,3,A-30,129.3,89837,13.93,1,HCU Virgen de la Arrixaca
+67742,3,A-30,120.85,89866,11.89,9,Hospital de la Vega Lorenzo Guirao
+67744,3,A-30,129.6,89840,12.74,1,HCU Virgen de la Arrixaca
+67748,3,A-30,131.627,89879,11.61,1,HCU Virgen de la Arrixaca
+67755,3,A-30,132.262,89871,15.18,1,HCU Virgen de la Arrixaca
+67756,2,RM-A5,4.9,48830,13.09,6,HGU J.M. Morales Meseguer
+67757,3,A-30,131.5,89879,11.61,1,HCU Virgen de la Arrixaca
+67758,3,A-30,132.7,89871,15.18,1,HCU Virgen de la Arrixaca
+67759,3,A-30,128.331,89849,16.53,9,Hospital de la Vega Lorenzo Guirao
+67760,3,RM-715,18.312,69026,15.02,4,Hospital Comarcal del Noroeste
+67762,3,RM-702,24.3,28036,26.36,4,Hospital Comarcal del Noroeste
+67763,3,RM-15,16.95,83972,16.33,1,HCU Virgen de la Arrixaca
+67764,3,RM-15,23.4,44798,20.48,1,HCU Virgen de la Arrixaca
+67765,3,RM-15,31.75,43042,17.48,4,Hospital Comarcal del Noroeste
+67777,3,RM-516,4.057,44802,19.35,1,HCU Virgen de la Arrixaca
+67778,3,RM-530,11.6,88758,22.90,6,HGU J.M. Morales Meseguer
+67780,1,RM-516,4.7,2556,20.14,1,HCU Virgen de la Arrixaca
+67782,3,RM-C1,16.6,45455,19.35,1,HCU Virgen de la Arrixaca
+67784,3,RM-C25,1.0,96202,26.37,1,HCU Virgen de la Arrixaca
+67785,3,AP-7,777.0,33,3.61,8,HGU Los Arcos del Mar Menor
+67786,3,RM-530,15.6,88698,19.75,1,HCU Virgen de la Arrixaca
+67787,2,RM-516,7.1,2567,21.68,4,Hospital Comarcal del Noroeste
+67788,3,RM-15,37.55,44797,14.85,4,Hospital Comarcal del Noroeste
+67789,3,RM-516,8.0,2569,20.68,4,Hospital Comarcal del Noroeste
+67791,3,RM-515,0.541,2594,22.01,4,Hospital Comarcal del Noroeste
+67816,3,A-7,575.276,11519,8.24,6,HGU J.M. Morales Meseguer
+67836,3,A-30,143.0,20591,7.53,1,HCU Virgen de la Arrixaca
+67840,3,RM-F13,7.75,78345,10.74,7,HGU Reina Sofía
+67845,2,RM-19,9.0,99354,13.26,1,HCU Virgen de la Arrixaca
+67905,3,A-30,136.819,89876,8.59,1,HCU Virgen de la Arrixaca
+67907,3,A-7,573.635,11534,6.06,6,HGU J.M. Morales Meseguer
+67909,3,A-30,145.95,21253,5.91,1,HCU Virgen de la Arrixaca
+67955,3,A-30,147.785,42711,11.75,1,HCU Virgen de la Arrixaca
+67958,3,A-30,160.95,84362,12.40,1,HCU Virgen de la Arrixaca
+67997,3,RM-601,4.488,100766,9.24,1,HCU Virgen de la Arrixaca
+68000,3,A-30,140.17,90174,8.59,6,HGU J.M. Morales Meseguer
+68012,3,RM-17,1.0,35343,11.32,1,HCU Virgen de la Arrixaca
+68020,1,A-30,138.8,89875,10.39,1,HCU Virgen de la Arrixaca
+68032,3,A-30,144.7,17163,5.16,1,HCU Virgen de la Arrixaca
+68036,3,RM-2,35.9,76912,13.05,2,HGU Santa María del Rosell
+68056,3,RM-F56,13.4,65860,10.05,8,HGU Los Arcos del Mar Menor
+68061,3,A-30,134.3,89814,11.12,1,HCU Virgen de la Arrixaca
+68072,2,A-30,142.7,83,5.79,1,HCU Virgen de la Arrixaca
+68129,1,RM-301,1.35,43352,9.31,7,HGU Reina Sofía
+68132,3,RM-F13,3.09,79802,6.58,7,HGU Reina Sofía
+68148,3,A-30,134.97,89814,11.12,1,HCU Virgen de la Arrixaca
+68163,1,A-30,134.2,89873,16.36,1,HCU Virgen de la Arrixaca
+68169,3,A-30,137.087,89872,12.69,1,HCU Virgen de la Arrixaca
+68174,3,A-7,566.72,18693,8.24,6,HGU J.M. Morales Meseguer
+68189,3,A-30,135.973,89876,8.59,1,HCU Virgen de la Arrixaca
+68219,3,A-30,152.4,83197,8.85,1,HCU Virgen de la Arrixaca
+68223,3,A-30,134.0,93424,10.34,1,HCU Virgen de la Arrixaca
+68245,3,RM-601,11.754,73949,14.06,1,HCU Virgen de la Arrixaca
+68246,3,A-30,143.066,20591,7.53,1,HCU Virgen de la Arrixaca
+68286,3,RM-F18,3.098,2798,15.49,7,HGU Reina Sofía
+68295,2,A-7,572.1,4269,5.06,6,HGU J.M. Morales Meseguer
+68316,3,A-30,150.8,42053,9.71,1,HCU Virgen de la Arrixaca
+68351,3,A-30,135.5,89814,11.12,1,HCU Virgen de la Arrixaca
+68372,3,A-7,570.0,2809,4.04,6,HGU J.M. Morales Meseguer
+68383,3,N-301,388.5,19697,4.73,6,HGU J.M. Morales Meseguer
+68391,3,RM-603,14.0,96653,11.95,1,HCU Virgen de la Arrixaca
+68424,3,A-30,165.898,100754,12.17,1,HCU Virgen de la Arrixaca
+68426,3,A-30,152.505,83197,8.85,1,HCU Virgen de la Arrixaca
+68460,3,A-30,142.1,87,6.61,1,HCU Virgen de la Arrixaca
+68466,3,N-301,388.1,73372,4.61,6,HGU J.M. Morales Meseguer
+68498,3,A-7,573.0,64056,9.52,6,HGU J.M. Morales Meseguer
+68500,3,RM-423,1.0,1890,8.25,6,HGU J.M. Morales Meseguer
+68513,3,RM-423,7.497,2201,12.28,6,HGU J.M. Morales Meseguer
+68524,3,A-30,168.8,10489,13.77,2,HGU Santa María del Rosell
+68542,3,RM-423,0.75,1890,8.25,6,HGU J.M. Morales Meseguer
+68584,2,RM-F56,2.384,39886,12.01,7,HGU Reina Sofía
+68596,3,A-30,147.0,43461,6.49,1,HCU Virgen de la Arrixaca
+68623,1,RM-423,4.7,1790,9.98,6,HGU J.M. Morales Meseguer
+68643,3,RM-15,9.6,44732,11.99,1,HCU Virgen de la Arrixaca
+68668,3,A-30,141.0,91,6.42,1,HCU Virgen de la Arrixaca
+68706,3,A-30,151.4,100619,9.10,1,HCU Virgen de la Arrixaca
+68753,3,A-7,570.4,18886,6.29,6,HGU J.M. Morales Meseguer
+68796,3,A-30,134.0,93424,10.34,1,HCU Virgen de la Arrixaca
+68806,2,RM-F20,2.2,4378,7.84,8,HGU Los Arcos del Mar Menor
+68811,3,RM-16,0.001,84375,9.40,1,HCU Virgen de la Arrixaca
+68816,3,A-30,137.0,89876,8.59,1,HCU Virgen de la Arrixaca
+68829,1,RM-19,7.0,42163,11.93,1,HCU Virgen de la Arrixaca
+68831,3,A-7,574.025,11534,6.06,6,HGU J.M. Morales Meseguer
+68834,3,A-7,581.0,19532,8.75,1,HCU Virgen de la Arrixaca
+68840,3,A-30,139.9,90148,7.12,1,HCU Virgen de la Arrixaca
+68842,3,RM-423,0.4,1889,7.87,6,HGU J.M. Morales Meseguer
+68847,3,A-30,137.5,89876,8.59,1,HCU Virgen de la Arrixaca
+68851,3,A-30,148.0,42711,11.75,1,HCU Virgen de la Arrixaca
+68866,3,A-7,566.5,18696,4.84,6,HGU J.M. Morales Meseguer
+68901,3,A-30,138.152,93436,8.03,1,HCU Virgen de la Arrixaca
+68909,2,RM-15,6.6,42980,9.79,1,HCU Virgen de la Arrixaca
+68924,3,RM-301,5.284,49770,11.76,7,HGU Reina Sofía
+68926,3,A-30,131.0,89879,11.61,1,HCU Virgen de la Arrixaca
+68940,3,A-30,148.0,42711,11.75,1,HCU Virgen de la Arrixaca
+68963,3,A-30,135.626,89814,11.12,1,HCU Virgen de la Arrixaca
+68972,3,A-30,143.4,20591,7.53,1,HCU Virgen de la Arrixaca
+68993,1,A-30,162.8,35325,10.15,1,HCU Virgen de la Arrixaca
+69033,3,A-7,585.0,17262,11.15,1,HCU Virgen de la Arrixaca
+69034,3,RM-1,27.152,46365,11.32,7,HGU Reina Sofía
+69040,3,A-7,573.5,11534,6.06,6,HGU J.M. Morales Meseguer
+69052,3,RM-F18,3.119,2798,15.49,7,HGU Reina Sofía
+69062,3,A-30,139.5,101906,10.87,1,HCU Virgen de la Arrixaca
+69072,2,RM-601,9.0,51412,12.15,1,HCU Virgen de la Arrixaca
+69086,3,A-30,134.56,89814,11.12,1,HCU Virgen de la Arrixaca
+69096,3,A-7,578.775,4259,11.03,1,HCU Virgen de la Arrixaca
+69097,3,RM-603,5.781,3340,6.43,1,HCU Virgen de la Arrixaca
+69105,3,A-30,146.2,20593,4.49,1,HCU Virgen de la Arrixaca
+69112,3,A-7,574.414,11522,6.19,6,HGU J.M. Morales Meseguer
+69143,3,A-30,138.0,89877,8.45,1,HCU Virgen de la Arrixaca
+69146,3,A-30,136.176,89876,8.59,1,HCU Virgen de la Arrixaca
+69151,3,A-7,575.643,4254,6.75,6,HGU J.M. Morales Meseguer
+69207,3,A-7,571.0,11540,4.53,6,HGU J.M. Morales Meseguer
+69218,3,RM-560,8.147,90540,6.49,7,HGU Reina Sofía
+69219,3,A-7,564.7,102636,5.92,6,HGU J.M. Morales Meseguer
+69220,3,A-7,567.176,10719,4.49,6,HGU J.M. Morales Meseguer
+69226,3,A-30,141.0,91,6.42,1,HCU Virgen de la Arrixaca
+69232,3,A-30,146.2,20593,4.49,1,HCU Virgen de la Arrixaca
+69237,3,N-301,388.5,19697,4.73,6,HGU J.M. Morales Meseguer
+69238,3,N-301,388.5,19697,4.73,6,HGU J.M. Morales Meseguer
+69249,3,A-30,141.865,13421,9.53,6,HGU J.M. Morales Meseguer
+69256,3,RM-603,4.855,5316,5.41,1,HCU Virgen de la Arrixaca
+69262,2,RM-601,5.4,49027,9.80,1,HCU Virgen de la Arrixaca
+69269,3,A-7,567.0,101959,4.59,6,HGU J.M. Morales Meseguer
+69273,3,A-30,134.937,89814,11.12,1,HCU Virgen de la Arrixaca
+69279,3,A-30,134.5,89814,11.12,1,HCU Virgen de la Arrixaca
+69281,3,A-7,574.2,19411,8.79,6,HGU J.M. Morales Meseguer
+69300,3,A-30,130.0,89840,12.74,1,HCU Virgen de la Arrixaca
+69306,3,A-30,171.0,83254,12.47,2,HGU Santa María del Rosell
+69327,3,A-7,563.0,21430,11.43,6,HGU J.M. Morales Meseguer
+69330,3,A-30,143.771,17162,7.78,1,HCU Virgen de la Arrixaca
+69333,3,N-301,388.3,95430,4.46,6,HGU J.M. Morales Meseguer
+69371,3,A-30,140.206,90174,8.59,6,HGU J.M. Morales Meseguer
+69373,3,N-344,4.56,11517,8.09,6,HGU J.M. Morales Meseguer
+69388,3,A-7,566.3,18696,4.84,6,HGU J.M. Morales Meseguer
+69399,2,A-30,162.2,84363,11.92,1,HCU Virgen de la Arrixaca
+69403,3,A-30,141.3,91,6.42,1,HCU Virgen de la Arrixaca
+69408,3,A-7,565.786,18695,5.68,6,HGU J.M. Morales Meseguer
+69427,3,RM-E5,1.862,28729,12.82,1,HCU Virgen de la Arrixaca
+69455,3,A-7,563.725,10723,6.74,6,HGU J.M. Morales Meseguer
+69458,3,A-30,139.5,101906,10.87,1,HCU Virgen de la Arrixaca
+69509,3,A-30,140.6,3495,8.82,6,HGU J.M. Morales Meseguer
+69515,3,A-7,571.78,4266,9.95,6,HGU J.M. Morales Meseguer
+69567,3,A-7,566.768,78337,4.72,6,HGU J.M. Morales Meseguer
+69577,3,A-30,136.0,89876,8.59,1,HCU Virgen de la Arrixaca
+69578,3,A-7,560.8,1748,10.16,6,HGU J.M. Morales Meseguer
+69583,3,A-30,140.25,90174,8.59,6,HGU J.M. Morales Meseguer
+69624,3,A-30,144.25,29694,8.05,1,HCU Virgen de la Arrixaca
+69660,3,A-30,151.0,40198,2.83,1,HCU Virgen de la Arrixaca
+69667,3,A-30,139.0,89875,10.39,1,HCU Virgen de la Arrixaca
+69675,3,A-30,136.25,89876,8.59,1,HCU Virgen de la Arrixaca
+69678,3,A-30,146.8,21244,4.09,1,HCU Virgen de la Arrixaca
+69705,3,RM-F21,10.1,86681,12.09,8,HGU Los Arcos del Mar Menor
+69721,3,A-30,146.0,21253,5.91,1,HCU Virgen de la Arrixaca
+69724,3,N-344,3.5,100296,7.45,6,HGU J.M. Morales Meseguer
+69725,3,A-7,576.184,2305,6.97,6,HGU J.M. Morales Meseguer
+69731,1,RM-601,4.525,100766,9.24,1,HCU Virgen de la Arrixaca
+69733,3,A-7,566.823,78337,4.72,6,HGU J.M. Morales Meseguer
+69737,3,A-30,150.168,43454,5.62,1,HCU Virgen de la Arrixaca
+69757,3,N-301,388.2,100943,4.58,6,HGU J.M. Morales Meseguer
+69759,3,A-30,163.903,35364,10.59,1,HCU Virgen de la Arrixaca
+69787,3,RM-603,5.794,3339,6.46,1,HCU Virgen de la Arrixaca
+69799,3,A-30,137.0,89876,8.59,1,HCU Virgen de la Arrixaca
+69808,3,A-7,585.298,17262,11.15,1,HCU Virgen de la Arrixaca
+69822,3,A-7,583.4,17887,9.48,1,HCU Virgen de la Arrixaca
+69823,3,RM-522,5.2,36216,11.18,9,Hospital de la Vega Lorenzo Guirao
+69824,2,RM-530,4.327,79236,17.60,6,HGU J.M. Morales Meseguer
+69825,3,RM-520,0.4,4110,10.47,9,Hospital de la Vega Lorenzo Guirao
+69826,1,RM-530,7.5,98460,19.89,6,HGU J.M. Morales Meseguer
+69827,3,RM-C5,0.5,96022,26.69,3,Hospital Rafael Méndez
+69828,3,A-91,2.144,63354,16.05,3,Hospital Rafael Méndez
+69829,3,A-7,653.997,57386,9.01,3,Hospital Rafael Méndez
+69831,3,A-91,4.103,51000,15.43,3,Hospital Rafael Méndez
+69833,3,A-7,661.485,57357,14.61,3,Hospital Rafael Méndez
+69834,3,RM-D19,1.8,47900,10.55,3,Hospital Rafael Méndez
+69837,3,RM-D19,6.6,58290,14.39,3,Hospital Rafael Méndez
+69838,3,RM-D16,5.0,47910,8.36,3,Hospital Rafael Méndez
+69839,3,A-91,16.3,57403,17.25,3,Hospital Rafael Méndez
+69840,3,A-7,651.299,57392,12.12,3,Hospital Rafael Méndez
+69841,3,RM-19,25.45,40407,2.17,8,HGU Los Arcos del Mar Menor
+69850,3,RM-F24,0.229,29553,4.06,8,HGU Los Arcos del Mar Menor
+69851,3,RM-F34,2.0,84242,4.93,8,HGU Los Arcos del Mar Menor
+69852,3,RM-19,25.4,40407,2.17,8,HGU Los Arcos del Mar Menor
+69856,3,AP-7,777.0,33,3.61,8,HGU Los Arcos del Mar Menor
+69857,2,AP-7,781.42,75270,2.94,8,HGU Los Arcos del Mar Menor
+69871,2,RM-19,24.0,40409,5.35,8,HGU Los Arcos del Mar Menor
+69872,3,N-332,34.82,99654,5.53,8,HGU Los Arcos del Mar Menor
+69873,3,AP-7,780.579,36420,2.37,8,HGU Los Arcos del Mar Menor
+69874,3,RM-1,1.32,22828,1.33,8,HGU Los Arcos del Mar Menor
+69875,3,RM-F35,5.079,48578,5.91,8,HGU Los Arcos del Mar Menor
+69876,1,RM-F22,5.0,6219,9.48,8,HGU Los Arcos del Mar Menor
+69878,3,AP-7,782.5,40417,2.38,8,HGU Los Arcos del Mar Menor
+69879,3,N-332,34.306,37961,3.92,8,HGU Los Arcos del Mar Menor
+69885,3,RM-F24,0.575,8462,3.91,8,HGU Los Arcos del Mar Menor
+69886,3,RM-F24,0.5,8458,4.04,8,HGU Los Arcos del Mar Menor
+69887,3,RM-1,1.309,22828,1.33,8,HGU Los Arcos del Mar Menor
+69889,3,RM-19,17.983,42289,8.56,8,HGU Los Arcos del Mar Menor
+69898,3,RM-19,22.2,42207,3.92,8,HGU Los Arcos del Mar Menor
+69899,1,RM-F28,0.17,23189,1.55,8,HGU Los Arcos del Mar Menor
+69902,3,N-332,34.7,40354,4.14,8,HGU Los Arcos del Mar Menor
+69903,3,AP-7,781.1,100646,3.17,8,HGU Los Arcos del Mar Menor
+69907,3,AP-7,786.874,2004,4.64,8,HGU Los Arcos del Mar Menor
+69908,3,RM-F24,0.9,8466,3.95,8,HGU Los Arcos del Mar Menor
+69917,3,N-332,29.7,84253,6.49,8,HGU Los Arcos del Mar Menor
+69920,3,AP-7,780.474,36420,2.37,8,HGU Los Arcos del Mar Menor
+69922,3,RM-F28,2.7,100648,3.46,8,HGU Los Arcos del Mar Menor
+69923,2,AP-7,777.8,23488,3.43,8,HGU Los Arcos del Mar Menor
+69925,1,RM-F23,3.4,49623,2.87,8,HGU Los Arcos del Mar Menor
+69926,3,RM-F48,1.0,23873,0.82,8,HGU Los Arcos del Mar Menor
+69930,1,RM-2,35.9,76912,13.05,2,HGU Santa María del Rosell
+69931,3,RM-F12,0.8,8654,8.34,8,HGU Los Arcos del Mar Menor
+69932,1,RM-F35,7.1,85968,7.25,8,HGU Los Arcos del Mar Menor
+69933,3,RM-F30,2.982,4225,8.39,8,HGU Los Arcos del Mar Menor
+69936,3,RM-F26,8.785,8422,7.55,8,HGU Los Arcos del Mar Menor
+69937,3,RM-F22,0.875,48606,7.69,8,HGU Los Arcos del Mar Menor
+69938,3,RM-F21,3.262,17578,12.31,8,HGU Los Arcos del Mar Menor
+69939,3,RM-F21,1.5,76252,11.80,8,HGU Los Arcos del Mar Menor
+69942,3,RM-F21,5.302,17586,13.83,8,HGU Los Arcos del Mar Menor
+69943,3,RM-19,15.25,8633,7.96,8,HGU Los Arcos del Mar Menor
+69944,3,RM-F22,6.251,6212,10.36,8,HGU Los Arcos del Mar Menor
+69945,3,RM-19,18.513,83291,6.03,8,HGU Los Arcos del Mar Menor
+69947,3,RM-F28,6.63,49206,6.33,8,HGU Los Arcos del Mar Menor
+69948,2,RM-F30,1.642,4238,9.25,8,HGU Los Arcos del Mar Menor
+69949,3,RM-F36,4.19,7913,11.14,2,HGU Santa María del Rosell
+69950,2,RM-F14,0.1,4126,12.98,2,HGU Santa María del Rosell
+69951,3,RM-F23,0.01,100652,3.80,8,HGU Los Arcos del Mar Menor
+69952,3,RM-F14,7.959,86081,12.28,8,HGU Los Arcos del Mar Menor
+69953,3,RM-F22,0.381,6230,7.27,8,HGU Los Arcos del Mar Menor
+69954,2,A-30,171.1,83254,12.47,2,HGU Santa María del Rosell
+69955,3,RM-F21,3.8,17578,12.31,8,HGU Los Arcos del Mar Menor
+69956,3,RM-F35,4.901,100647,5.79,8,HGU Los Arcos del Mar Menor
+69957,3,RM-F22,4.911,6219,9.48,8,HGU Los Arcos del Mar Menor
+69958,3,RM-F22,0.352,6232,7.24,8,HGU Los Arcos del Mar Menor
+69959,3,RM-F21,1.9,6846,12.17,8,HGU Los Arcos del Mar Menor
+69961,3,RM-19,11.679,9213,9.93,8,HGU Los Arcos del Mar Menor
+69962,3,RM-F36,0.5,39603,11.45,8,HGU Los Arcos del Mar Menor
+69963,3,RM-F29,10.55,9306,8.65,8,HGU Los Arcos del Mar Menor
+69965,3,RM-F21,6.103,38255,14.17,8,HGU Los Arcos del Mar Menor
+69967,3,RM-F14,5.568,17609,13.88,8,HGU Los Arcos del Mar Menor
+69969,2,RM-F35,5.2,48578,5.91,8,HGU Los Arcos del Mar Menor
+69972,3,RM-F26,5.428,9155,5.19,8,HGU Los Arcos del Mar Menor
+69984,3,RM-19,17.0,65528,6.88,8,HGU Los Arcos del Mar Menor
+69985,3,RM-F21,4.795,17584,13.45,8,HGU Los Arcos del Mar Menor
+69986,3,N-344,8.872,2288,10.02,6,HGU J.M. Morales Meseguer
+69987,3,N-344,8.6,2290,10.29,6,HGU J.M. Morales Meseguer
+69990,3,N-344,4.3,2296,7.96,6,HGU J.M. Morales Meseguer
+69992,3,N-344,4.4,100352,8.01,6,HGU J.M. Morales Meseguer
+69993,2,N-344,6.0,93514,8.95,6,HGU J.M. Morales Meseguer
+69994,3,N-344,7.008,81792,9.54,6,HGU J.M. Morales Meseguer
+69995,3,N-344,5.209,50512,8.48,6,HGU J.M. Morales Meseguer
+69996,3,A-7,575.8,2303,8.68,1,HCU Virgen de la Arrixaca
+69997,3,A-7,609.5,102020,21.07,3,Hospital Rafael Méndez
+69998,3,A-7,618.9,3705,16.42,3,Hospital Rafael Méndez
+69999,2,RM-E27,3.0,31615,26.34,3,Hospital Rafael Méndez
+70000,3,RM-3,9.076,2917,24.89,3,Hospital Rafael Méndez
+70006,3,RM-D22,3.3,3715,20.64,3,Hospital Rafael Méndez
+70010,3,A-7,620.4,60322,17.70,3,Hospital Rafael Méndez
+70011,3,A-7,619.387,61495,14.84,3,Hospital Rafael Méndez
+70012,3,A-7,618.25,60343,15.35,3,Hospital Rafael Méndez
+70019,3,RM-609,1.2,46414,20.39,3,Hospital Rafael Méndez
+70026,3,A-7,612.0,3409,22.34,3,Hospital Rafael Méndez
+70036,3,RM-315,2.5,3389,21.49,3,Hospital Rafael Méndez
+70037,3,RM-3,0.01,30599,19.16,3,Hospital Rafael Méndez
+70039,3,RM-502,2.6,56861,21.49,3,Hospital Rafael Méndez
+70040,3,RM-315,4.9,3386,23.06,3,Hospital Rafael Méndez
+70042,3,A-30,117.7,12546,12.82,6,HGU J.M. Morales Meseguer
+70043,3,A-30,117.0,12544,13.34,6,HGU J.M. Morales Meseguer
+70044,3,A-30,114.1,12553,9.47,9,Hospital de la Vega Lorenzo Guirao
+70045,3,A-30,113.75,12553,9.47,9,Hospital de la Vega Lorenzo Guirao
+70047,3,A-30,116.0,35027,10.09,9,Hospital de la Vega Lorenzo Guirao
+70048,3,RM-523,2.671,47145,11.61,9,Hospital de la Vega Lorenzo Guirao
+70051,3,N-345,5.949,17680,10.16,2,HGU Santa Lucía
+70055,2,RM-F40,2.7,68426,5.67,2,HGU Santa María del Rosell
+70056,3,RM-F43,2.0,83697,11.93,2,HGU Santa Lucía
+70057,3,RM-522,1.9,46895,13.20,9,Hospital de la Vega Lorenzo Guirao
+70058,3,RM-522,2.032,47001,13.11,9,Hospital de la Vega Lorenzo Guirao
+70059,3,RM-522,2.044,46908,13.08,9,Hospital de la Vega Lorenzo Guirao
+70060,3,RM-522,1.453,52904,13.35,9,Hospital de la Vega Lorenzo Guirao
+70061,1,RM-404,3.7,10851,3.98,5,Hospital Virgen del Castillo
+70062,3,RM-426,4.4,76687,4.24,5,Hospital Virgen del Castillo
+70064,3,RM-A18,2.0,10834,3.97,5,Hospital Virgen del Castillo
+70067,3,RM-A18,12.1,10838,11.01,5,Hospital Virgen del Castillo
+70072,3,N-344A,98.0,75556,0.93,5,Hospital Virgen del Castillo
+70073,3,RM-424,2.413,79310,2.51,5,Hospital Virgen del Castillo
+70074,3,RM-404,9.95,10848,8.22,5,Hospital Virgen del Castillo
+70075,3,N-344,92.0,47242,4.27,5,Hospital Virgen del Castillo
+70076,2,RM-426,10.7,47412,7.10,5,Hospital Virgen del Castillo
+70077,3,N-344,81.0,2842,10.50,5,Hospital Virgen del Castillo
+70081,3,A-33,48.0,84238,7.83,5,Hospital Virgen del Castillo
+70092,3,N-344,88.034,47242,4.27,5,Hospital Virgen del Castillo
+70102,3,RM-303,1.873,43806,9.44,6,HGU J.M. Morales Meseguer
+70108,3,A-7,553.6,1849,11.20,6,HGU J.M. Morales Meseguer
+70110,3,A-7,555.0,1849,11.20,6,HGU J.M. Morales Meseguer
+70111,3,RM-303,0.95,21886,9.99,6,HGU J.M. Morales Meseguer
+70113,3,RM-414,3.3,10858,11.44,6,HGU J.M. Morales Meseguer
+70114,3,A-7,555.0,1849,11.20,6,HGU J.M. Morales Meseguer
+70115,3,RM-303,1.4,86315,9.77,6,HGU J.M. Morales Meseguer
+70134,3,A-7,553.6,1849,11.20,6,HGU J.M. Morales Meseguer
+70135,3,A-7,554.786,1849,11.20,6,HGU J.M. Morales Meseguer
+70136,3,A-7,557.9,1868,12.15,6,HGU J.M. Morales Meseguer
+70137,3,RM-303,1.297,43825,9.78,6,HGU J.M. Morales Meseguer
+70139,3,RM-303,0.2,86317,10.55,6,HGU J.M. Morales Meseguer
+70145,3,RM-303,1.9,79502,9.41,6,HGU J.M. Morales Meseguer
+70146,1,A-7,557.05,1864,12.05,6,HGU J.M. Morales Meseguer
+70158,3,AP-7,793.185,83727,7.69,8,HGU Los Arcos del Mar Menor
+70182,3,AP-7,787.875,2004,4.64,8,HGU Los Arcos del Mar Menor
+70196,2,RM-F26,8.787,8422,7.55,8,HGU Los Arcos del Mar Menor
+101075,3,A-7,598.75,102023,23.80,1,HCU Virgen de la Arrixaca
+101137,2,A-30,128.5,89849,16.53,9,Hospital de la Vega Lorenzo Guirao

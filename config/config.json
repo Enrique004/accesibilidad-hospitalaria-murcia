@@ -1,0 +1,40 @@
+{
+  "_comentario": "Parámetros del proyecto. Todos los scripts leen este fichero.",
+
+  "provincia_ine": 30,
+
+  "osm": {
+    "fichero": "data/raw/osm/murcia-261219_osm.pbf",
+    "_fuente": "https://download.geofabrik.de/europe/spain.html (extracto 'Murcia', datos del 19/12/2026)"
+  },
+
+  "dgt": {
+    "fichero": "data/raw/dgt/TABLA_ACCIDENTES_24.XLSX",
+    "_fuente": "https://www.dgt.es/menusecundario/dgt-en-cifras/dgt-en-cifras-resultados/dgt-en-cifras-detalle/Ficheros-de-microdatos-de-accidentes-con-victimas-2024/"
+  },
+
+  "ign_pk": {
+    "_comentario": "Extracto de puntos kilométricos generado con scripts/extraer_pk_ign.py a partir de RT_MURCIA_gpkg.zip (CNIG). Capa rt_portalpk_p, carretera en 'nombre', PK en 'numero'.",
+    "carpeta": "data/raw/ign",
+    "fichero_pk": "data/raw/ign/pk_ign_murcia.csv",
+    "capa": "rt_portalpk_p",
+    "col_via": "nombre",
+    "col_pk": "numero"
+  },
+
+  "hospitales": {
+    "fichero": "data/manual/hospitales_sms.xlsx"
+  },
+
+  "vias": {
+    "_comentario": "Vías de OSM que entran en el grafo: [velocidad por defecto en km/h, clase]. La velocidad por defecto solo se usa si la vía no trae 'maxspeed'. Clase: 0 autopista/autovía, 1 vía rápida, 2 nacional, 3 autonómica, 4 comarcal/local, 5 calle. Aprobado en T3.1.",
+    "motorway":       [120, 0], "motorway_link":  [60, 0],
+    "trunk":          [100, 1], "trunk_link":     [50, 1],
+    "primary":        [90, 2],  "primary_link":   [50, 2],
+    "secondary":      [80, 3],  "secondary_link": [40, 3],
+    "tertiary":       [60, 4],  "tertiary_link":  [40, 4],
+    "unclassified":   [50, 4],
+    "residential":    [30, 5],  "living_street":  [20, 5],  "road": [30, 5]
+  },
+  "maxspeed_valida_kmh": [10, 130]
+}
