@@ -35,6 +35,11 @@ struct ResultadoDijkstra {
 };
 
 ResultadoDijkstra dijkstraN2(const Grafo& g, const std::vector<int>& origenes);
+
+// La versión O(n²) con MATRIZ de costes, literal de las diapositivas 58–59
+// («C: array [1..n, 1..n] de real»). «Para cada nodo w adyacente a v» recorre
+// la fila v entera de la matriz. Solo para grafos pequeños (experimento E5).
+ResultadoDijkstra dijkstraMatriz(const std::vector<double>& C, int n, const std::vector<int>& origenes);
 ResultadoDijkstra dijkstraMonticulo(const Grafo& g, const std::vector<int>& origenes);
 
 // Origen del camino mínimo de cada nodo, siguiendo P hacia atrás como en la

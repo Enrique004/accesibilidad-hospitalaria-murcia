@@ -45,29 +45,32 @@ def normalizar_carretera(s) -> str:
 class BuscadorVertices:
     """Vértice más cercano a un punto, entre un subconjunto de vértices.
 
-    Proyecta latitud y longitud a metros sobre un plano tangente en el centro
-    de la región (error < 0,1 % a la escala de Murcia) y usa un árbol k-d de
-    scipy. Es solo preprocesado: no forma parte de los algoritmos del tema.
+    Búsqueda directa: se calcula la distancia del punto a TODOS los vértices
+    candidatos y se toma la menor. Para calcular distancias en metros se
+    proyectan latitud y longitud sobre un plano tangente en el centro de la
+    región (error < 0,1 % a la escala de Murcia). Es solo preprocesado: no
+    forma parte de los algoritmos del tema.
     """
 
     LAT0 = 38.0  # centro aproximado de la Región de Murcia
 
     def __init__(self, ids, lats, lons):
         import numpy as np
-        from scipy.spatial import cKDTree
         self.ids = np.asarray(ids)
-        self._arbol = cKDTree(self._xy(np.asarray(lats), np.asarray(lons)))
+        self._x, self._y = self._xy(np.asarray(lats, dtype=float), np.asarray(lons, dtype=float))
 
     def _xy(self, lat, lon):
         import numpy as np
         k = np.pi / 180.0 * R_TIERRA
-        return np.column_stack([lon * k * np.cos(self.LAT0 * np.pi / 180.0), lat * k])
+        return lon * k * np.cos(self.LAT0 * np.pi / 180.0), lat * k
 
     def cercano(self, lat, lon):
         """Devuelve (id del vértice, distancia en metros)."""
         import numpy as np
-        d, i = self._arbol.query(self._xy(np.atleast_1d(lat), np.atleast_1d(lon)))
-        return int(self.ids[i[0]]), float(d[0])
+        x, y = self._xy(float(lat), float(lon))
+        d2 = (self._x - x) ** 2 + (self._y - y) ** 2   # distancia a todos los candidatos
+        i = int(np.argmin(d2))                         # el primero con la distancia mínima
+        return int(self.ids[i]), float(np.sqrt(d2[i]))
 
 
 def leer_grafo_procesado():

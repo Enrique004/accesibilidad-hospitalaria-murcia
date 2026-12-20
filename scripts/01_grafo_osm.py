@@ -4,7 +4,7 @@ Lee el extracto de OSM de la Región de Murcia y genera en data/processed/:
 
   nodos.csv            id,lat,lon,osm_id
                        Vértices del grafo: cruces y extremos de vía.
-  arcos.csv            origen,destino,longitud_m,velocidad_kmh,tiempo_s,clase,tramo,ref
+  arcos.csv            origen,destino,longitud_m,velocidad_kmh,tiempo_s,clase,tramo,ref,velocidad_supuesta
                        Un arco por sentido de circulación. 'tramo' identifica el
                        tramo físico (los dos sentidos de una calle comparten tramo).
   hospitales_osm.csv   Hospitales que aparecen en OSM (para el paso 2).
@@ -133,12 +133,14 @@ class LectorRed(osmium.SimpleHandler):
             return
         vel_defecto, clase = self.tipos[tipo]
         vel = leer_maxspeed(t.get("maxspeed"), self.rango)
-        if vel is None:
+        supuesta = vel is None          # sin 'maxspeed': velocidad supuesta de config.json
+        if supuesta:
             vel = float(vel_defecto)
             self.vel_defecto += 1
         else:
             self.vel_osm += 1
-        self.vias.append((ids, lats, lons, vel, clase, sentido(t, tipo), limpiar_texto(t.get("ref", ""))))
+        self.vias.append((ids, lats, lons, vel, clase, sentido(t, tipo), limpiar_texto(t.get("ref", "")),
+                          int(supuesta)))
         for i in ids:
             self.usos[i] += 1
         self.usos[ids[0]] += 1          # los extremos de una vía siempre son vértices
@@ -190,7 +192,7 @@ def main() -> None:
     arcos = []
     tramo = 0
     descartados = Counter()
-    for ids, lats, lons, vel, clase, sent, ref in lec.vias:
+    for ids, lats, lons, vel, clase, sent, ref, supuesta in lec.vias:
         la, lo = np.asarray(lats), np.asarray(lons)
         pasos = haversine(la[:-1], lo[:-1], la[1:], lo[1:])
         inicio, longitud = 0, 0.0
@@ -206,9 +208,9 @@ def main() -> None:
                 else:
                     tiempo = longitud / (vel / 3.6)
                     if sent >= 0:
-                        arcos.append((a, b, longitud, vel, tiempo, clase, tramo, ref))
+                        arcos.append((a, b, longitud, vel, tiempo, clase, tramo, ref, supuesta))
                     if sent <= 0:
-                        arcos.append((b, a, longitud, vel, tiempo, clase, tramo, ref))
+                        arcos.append((b, a, longitud, vel, tiempo, clase, tramo, ref, supuesta))
                     tramo += 1
                 inicio, longitud = i, 0.0
 
@@ -219,9 +221,10 @@ def main() -> None:
             w.writerow([i, f"{lat:.7f}", f"{lon:.7f}", oid])
     with open(salida / "arcos.csv", "w", newline="", encoding="utf-8") as f:
         w = csv.writer(f, lineterminator="\n")
-        w.writerow(["origen", "destino", "longitud_m", "velocidad_kmh", "tiempo_s", "clase", "tramo", "ref"])
-        for a, b, lon_m, vel, t, clase, tr, ref in arcos:
-            w.writerow([a, b, f"{lon_m:.2f}", f"{vel:g}", f"{t:.3f}", clase, tr, ref])
+        w.writerow(["origen", "destino", "longitud_m", "velocidad_kmh", "tiempo_s", "clase", "tramo", "ref",
+                    "velocidad_supuesta"])
+        for a, b, lon_m, vel, t, clase, tr, ref, sup in arcos:
+            w.writerow([a, b, f"{lon_m:.2f}", f"{vel:g}", f"{t:.3f}", clase, tr, ref, sup])
     with open(salida / "hospitales_osm.csv", "w", newline="", encoding="utf-8") as f:
         w = csv.writer(f, lineterminator="\n")
         w.writerow(["osm_tipo", "osm_id", "nombre", "lat", "lon", "emergency"])

@@ -9,6 +9,8 @@
 //      c) para todo w con P[w] != SIN_NODO: D[w] = D[P[w]] + C[P[w], w]
 //         (el camino que guarda P existe y cuesta exactamente D[w]).
 //    Además, los nodos con D = INFINITO son justo los no alcanzables.
+// 3) En los mismos grafos: la versión con matriz de costes da los mismos D, y
+//    los subgrafos sin un tramo e inducido se construyen bien.
 // =============================================================================
 #include <cmath>
 #include <cstdlib>
@@ -96,6 +98,35 @@ int main() {
         comprobar(iguales, "aleatorio: mismos D en las dos versiones");
         comprobar(cumpleCondiciones(h, origenes, x), "aleatorio: O(n²) cumple las condiciones");
         comprobar(cumpleCondiciones(h, origenes, y), "aleatorio: montículo cumple las condiciones");
+
+        // Versión con matriz de costes (diapositivas 58–59 literales)
+        ResultadoDijkstra z = dijkstraMatriz(matrizDeCostes(h), n, origenes);
+        bool igualesMatriz = true;
+        for (int v = 0; v < n; ++v) igualesMatriz = igualesMatriz && cerca(x.D[v], z.D[v]);
+        comprobar(igualesMatriz, "aleatorio: la versión con matriz da los mismos D");
+
+        // Subgrafo sin un tramo: desaparecen sus arcos y solo ellos
+        if (a > 0) {
+            const int t = static_cast<int>(rng() % a);
+            std::vector<char> cortado(a, 0);
+            cortado[t] = 1;
+            Grafo s = h.sinTramos(cortado);
+            int quedan = 0, conT = 0;
+            for (int v = 0; v < n; ++v) {
+                for (const Arco& arco : s.adyacentes(v)) quedan += arco.tramo != t;
+                for (const Arco& arco : h.adyacentes(v)) conT += arco.tramo == t;
+            }
+            comprobar(s.numArcos() == h.numArcos() - conT && quedan == s.numArcos(), "aleatorio: sinTramos");
+        }
+        // Subgrafo inducido por todos los vértices en orden inverso: mismos costes
+        std::vector<int> inverso(n);
+        for (int v = 0; v < n; ++v) inverso[v] = n - 1 - v;
+        Grafo ind = h.inducido(inverso);
+        ResultadoDijkstra wInd = dijkstraMonticulo(ind, {n - 1 - origenes[0]});
+        ResultadoDijkstra w0 = dijkstraMonticulo(h, {origenes[0]});
+        bool igualesInd = ind.numArcos() == h.numArcos();
+        for (int v = 0; v < n; ++v) igualesInd = igualesInd && cerca(w0.D[v], wInd.D[n - 1 - v]);
+        comprobar(igualesInd, "aleatorio: subgrafo inducido renumerado");
     }
 
     if (fallos == 0) std::cout << "test_dijkstra: todas las pruebas correctas (ejemplo + 300 grafos aleatorios)\n";

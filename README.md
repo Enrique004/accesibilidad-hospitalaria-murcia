@@ -9,7 +9,7 @@ El programa modela la red de carreteras y calles de la Región de Murcia como un
 - **Accesibilidad.** ¿Cuánto se tarda desde el lugar de cada **accidente de tráfico interurbano de 2024** hasta el **hospital con urgencias más cercano** del Servicio Murciano de Salud? Se resuelve con el **algoritmo de Dijkstra**.
 - **Vulnerabilidad.** ¿Qué cruces y tramos son **puntos únicos de fallo**, cuyo corte deja parte de la red aislada? Se resuelve con los **puntos de articulación y los puentes**, verificados con una **búsqueda en anchura**.
 
-Además, compara el algoritmo de **Floyd** con n ejecuciones de Dijkstra para calcular los tiempos entre todos los pares de puntos de la red principal.
+Además, compara el algoritmo de **Floyd** con n ejecuciones de Dijkstra para calcular los tiempos entre todos los pares de puntos de la red principal, y repite los algoritmos sobre grafos modificados para los **experimentos** de la memoria (E2–E7): corte de tramos, cierre de hospitales, variación de las velocidades y escalabilidad.
 
 | Elemento del grafo | Qué representa |
 |---|---|
@@ -41,10 +41,15 @@ El programa tiene dos partes: un **preprocesado** en Python, que convierte los d
           │
           ├─► aedgrafos articulaciones ─► puntos de articulación y puentes, verificados con BPA
           │
-          └─► 04_subred.py ─► aedgrafos cfc (subredes) ─► 05_red_reducida.py
+          ├─► 04_subred.py ─► aedgrafos cfc (subredes) ─► 05_red_reducida.py
+          │         │
+          │         ▼
+          │   aedgrafos floyd ──► Floyd frente a n × Dijkstra en las redes reducidas F1 y F2
+          │
+          └─► aedgrafos cortes | cierres | sensibilidad | escalabilidad ─► experimentos E3–E6
                     │
                     ▼
-              aedgrafos floyd ──► Floyd frente a n × Dijkstra en las redes reducidas F1 y F2
+  06_visualizar.py ─► figuras, mapa interactivo y tablas de análisis
 ```
 
 ### Preprocesado (Python)
@@ -56,19 +61,22 @@ El programa tiene dos partes: un **preprocesado** en Python, que convierte los d
 | `03_accidentes.py` | Sitúa cada accidente interurbano a partir de su carretera y su punto kilométrico (interpolando entre los puntos kilométricos del IGN), comprueba que cae sobre esa carretera y lo une a un vértice de la componente principal. |
 | `04_subred.py` | Extrae las subredes de vías principales para Floyd: F1 (autovías y vías rápidas) y F2 (F1 + carreteras nacionales). |
 | `05_red_reducida.py` | En cada subred se queda con la componente principal, une a ella los 45 centros municipales y contrae los vértices con solo dos vecinos, lo que no cambia los tiempos mínimos. F1 queda en 1.477 vértices y F2 en 4.900. |
-| `comun.py`, `extraer_pk_ign.py`, `lector_pk_ign.py` | Funciones auxiliares y extracción de los puntos kilométricos del IGN. |
+| `06_visualizar.py` | **Visualización y análisis**: lee los resultados del programa C++ y genera las figuras, el mapa interactivo y las tablas de estadística descriptiva de cada pregunta. |
+| `comun.py`, `extraer_pk_ign.py`, `lector_pk_ign.py` | Funciones auxiliares (por ejemplo, buscar el vértice más cercano recorriendo todos los candidatos) y extracción de los puntos kilométricos del IGN. |
 
 ### Algoritmos (C++)
 
 | Módulo | Qué contiene | Diapositivas |
 |---|---|---|
-| `grafo.hpp` / `grafo.cpp` | El grafo con **listas de adyacencia**, la construcción del **grafo invertido** y del **grafo no dirigido de los tramos**, y la lectura de los CSV. | 23–25, 74 |
+| `grafo.hpp` / `grafo.cpp` | El grafo con **listas de adyacencia** y la **matriz de costes**; el **grafo invertido**, el **grafo no dirigido de los tramos** y los **subgrafos** (sin unos tramos, o inducido por unos vértices); lectura de los CSV. | 20–25, 74 |
 | `cfc.hpp` / `cfc.cpp` | **Búsqueda primero en profundidad** y **componentes fuertemente conexos**: BPP numerando en orden posterior, grafo invertido y segunda BPP por orden posterior decreciente. | 29, 72–76 |
-| `dijkstra.hpp` / `dijkstra.cpp` | **Dijkstra** en dos versiones y reconstrucción de los caminos mínimos con el array P. | 53–61 |
-| `articulaciones.hpp` / `articulaciones.cpp` | **Puntos de articulación y puentes** con nbpp y bajo. | 84–89 |
-| `bpa.hpp` / `bpa.cpp` | **Búsqueda primero en anchura** con una cola, para verificar los puentes. | 33–36 |
+| `dijkstra.hpp` / `dijkstra.cpp` | **Dijkstra** O(n²) con listas y con matriz, Dijkstra O(a·log n) y reconstrucción de los caminos mínimos con el array P. | 53–61 |
+| `articulaciones.hpp` / `articulaciones.cpp` | **Puntos de articulación y puentes** con nbpp y bajo, y los accidentes que se quedan sin hospital al cortar cada uno. | 30, 84–89 |
+| `bpa.hpp` / `bpa.cpp` | **Búsqueda primero en anchura** con una cola, para verificar los puentes y formar los subgrafos de E5. | 33–36 |
 | `floyd.hpp` / `floyd.cpp` | **Floyd** con la matriz P de nodos intermedios y reconstrucción del camino. | 62–68 |
-| `main.cpp` | Programa `aedgrafos` con las órdenes `cfc`, `dijkstra`, `articulaciones` y `floyd`: lee los datos, ejecuta los algoritmos, mide tiempos, comprueba los resultados, los escribe y muestra un resumen. | — |
+| `experimentos.hpp` / `experimentos.cpp` | Órdenes de los experimentos E3–E6: repiten los algoritmos anteriores sobre grafos modificados. | — |
+| `utilidades.hpp` / `utilidades.cpp` | Lectura de los CSV, medición de tiempos y mediana y percentiles. | — |
+| `main.cpp` | Programa `aedgrafos`: lee las opciones y lanza cada orden (`cfc`, `dijkstra`, `articulaciones`, `floyd`, `cortes`, `cierres`, `sensibilidad` y `escalabilidad`). | — |
 
 ### Dijkstra: tiempo al hospital más cercano
 
@@ -86,12 +94,32 @@ El programa tiene dos partes: un **preprocesado** en Python, que convierte los d
 - La arista (v, w) es un **puente** si bajo[w] > nbpp[v].
 - **Tramos paralelos.** Dos vértices pueden estar unidos por dos tramos distintos. Por eso, al calcular bajo[v] solo se ignora el mismo tramo por el que se llegó al nodo; un segundo tramo hacia el padre es un arco de retroceso, y así esa conexión no se marca como puente.
 - **Verificación con BPA** (diapositivas 33–36). Para cada puente, una búsqueda en anchura que no puede usar ese tramo debe alcanzar exactamente los nodos que quedan separados. Como contraprueba, al cortar aristas que no son puente, sus extremos deben seguir conectados.
+- **Accidentes que dependen de cada puente o cruce (E2).** Al cortar un puente (v, w), la red se parte en el subárbol de w y el resto; al eliminar un punto de articulación, se separan los subárboles de sus hijos w con bajo[w] ≥ nbpp[v]. Los accidentes de una parte sin ningún hospital quedan aislados. Como los descendientes de un nodo tienen números nbpp consecutivos, se suman sin volver a recorrer el árbol.
 
 ### Floyd frente a n × Dijkstra
 
-- Floyd es O(n³) y necesita dos matrices n × n, así que no se puede aplicar a la red completa: serían unos 10¹⁵ pasos y unos 43 GB. Se aplica a las **redes reducidas F1 y F2**.
+- Floyd es O(n³) y necesita dos matrices n × n, así que no se puede aplicar a la red completa: serían unos 10¹⁵ pasos y unos 127 GB para las matrices D (reales de 8 bytes) y P (enteros de 4 bytes). Se aplica a las **redes reducidas F1 y F2**.
 - El programa ejecuta Floyd (diapositiva 65) y después Dijkstra desde cada uno de los n vértices (diapositiva 62). Comprueba que las dos matrices de tiempos son idénticas y mide el tiempo de cada método.
 - Con la matriz P se **reconstruyen los caminos** entre los 45 centros municipales (diapositiva 67), y se comprueba que cada camino cuesta exactamente D[i, j].
+
+### Experimentos (órdenes de `aedgrafos`)
+
+No añaden algoritmos: repiten los anteriores sobre grafos modificados.
+
+| Orden | Experimento | Qué hace |
+|---|---|---|
+| `cortes` | E3 (P4) | Sigue con P la ruta de cada accidente al hospital, agrupa los tramos que usan exactamente los mismos accidentes y, para los 50 grupos más usados, ejecuta Dijkstra sobre el **subgrafo sin ese tramo**. Mide los minutos extra y los accidentes que se quedan sin acceso. |
+| `cierres` | E4 (P4, H4) | Ejecuta Dijkstra multiorigen **sin cada uno de los 10 hospitales** y mide los minutos extra de los accidentes que iban a él. |
+| `sensibilidad` | E6 | Multiplica por 0,8 y 1,2 las **velocidades supuestas** (las de las vías sin límite de velocidad en OpenStreetMap) y repite Dijkstra. |
+| `escalabilidad` | E5 (P5, H5) | Forma subgrafos con los **primeros n nodos de una BPA** y mide en cada uno Dijkstra O(n²) con listas y con matriz, Dijkstra O(a·log n), los componentes fuertemente conexos y los puntos de articulación, y la memoria de la matriz frente a las listas. |
+
+### Visualización y análisis
+
+`06_visualizar.py` convierte los resultados en:
+
+- **Figuras PNG** (`resultados/figuras/`): mapa de tiempos de acceso, distribución de tiempos, tiempos por gravedad y por hospital, mapa de puentes y cruces críticos, cortes de tramos, cierres de hospitales, escalabilidad, sensibilidad, Floyd frente a n × Dijkstra y tiempos entre municipios.
+- **Mapa interactivo** (`resultados/figuras/mapa_interactivo.html`): hospitales, accidentes coloreados por tiempo y puentes y cruces críticos. El fondo es la propia red viaria, dibujada con su trazado real a partir del fichero de OpenStreetMap del proyecto; no depende de servidores de mapas, así que se ve igual al abrirlo como archivo local.
+- **Tablas de análisis** (`resultados/analisis/`): estadística descriptiva de cada pregunta. Se usan mediana, percentil 90 (P90), máximo y porcentajes por encima de 20 y 30 minutos, calculados igual que en el programa C++. Para la escalabilidad se calculan **razones de crecimiento**: al duplicar n, el tiempo se multiplica por unos 2 si el algoritmo es casi lineal y por unos 4 si es cuadrático.
 
 ### Búsqueda en profundidad en dos versiones
 
@@ -102,8 +130,8 @@ Los componentes fuertemente conexos y los puntos de articulación se basan en la
 | Prueba | Qué comprueba |
 |---|---|
 | `test_cfc.cpp` | Componentes fuertemente conexos frente a su definición (camino de ida y de vuelta); recursiva frente a iterativa |
-| `test_dijkstra.cpp` | Las dos versiones de Dijkstra coinciden y cumplen las condiciones de camino mínimo |
-| `test_articulaciones.cpp` | Puntos de articulación frente al método de eliminar los nodos uno a uno (diapositiva 86); puentes frente a su definición; recursiva frente a iterativa |
+| `test_dijkstra.cpp` | Las versiones de Dijkstra (listas, matriz y montículo) coinciden y cumplen las condiciones de camino mínimo; subgrafos sin un tramo e inducido |
+| `test_articulaciones.cpp` | Puntos de articulación frente al método de eliminar los nodos uno a uno (diapositiva 86); puentes frente a su definición; recursiva frente a iterativa; accidentes sin hospital (E2) frente a cortar de verdad y buscar las partes con BPA |
 | `test_floyd.cpp` | El ejemplo de la diapositiva 68 (matrices D y P y camino); Floyd frente a Dijkstra desde cada origen |
 
 Cada prueba incluye un ejemplo hecho a mano y cientos de grafos aleatorios.
@@ -116,8 +144,11 @@ Cada prueba incluye un ejemplo hecho a mano y cientos de grafos aleatorios.
 | `dijkstra_vertices.csv` | Para cada vértice: tiempo al hospital más cercano, P y hospital de destino |
 | `accidentes_tiempos.csv` | Para cada accidente situado: tiempo en minutos y hospital de destino |
 | `dijkstra_resumen.csv` | Tiempos de ejecución de las dos versiones de Dijkstra y comprobaciones |
-| `puntos_articulacion.csv` | Vértices que son puntos de articulación |
-| `puentes.csv` | Cada puente, cuántos vértices separa y si la BPA lo ha confirmado |
+| `puntos_articulacion.csv` | Vértices que son puntos de articulación y accidentes que dejan sin hospital |
+| `puentes.csv` | Cada puente, cuántos vértices separa, si la BPA lo ha confirmado y accidentes que deja sin hospital |
 | `bpp_no_dirigido.csv` | nbpp, bajo, padre y descendientes de cada vértice en la BPP |
 | `articulaciones_resumen.csv` | Cifras y tiempos de articulaciones, puentes y verificación |
 | `floyd_F1/`, `floyd_F2/` | Tiempos entre los 45 centros municipales y comparación Floyd frente a n × Dijkstra |
+| `experimentos/` | Resultados de `cortes`, `cierres`, `sensibilidad` y `escalabilidad` |
+| `figuras/` | Figuras PNG y mapa interactivo (`06_visualizar.py`) |
+| `analisis/` | Tablas de estadística descriptiva de cada pregunta (`06_visualizar.py`) |

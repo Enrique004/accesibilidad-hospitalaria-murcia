@@ -19,8 +19,9 @@
 //       Puntos de articulación y puentes del grafo no dirigido de los tramos
 //       (diapositivas 84–89), y verificación de cada puente con una BPA
 //       (diapositivas 33–36). Escribe en la carpeta de salida:
-//         puntos_articulacion.csv  vertice
-//         puentes.csv              v,w,tramo,vertices_lado_hijo,vertices_lado_menor,verificado_bpa
+//         puntos_articulacion.csv  vertice,accidentes_sin_hospital,graves_sin_hospital
+//         puentes.csv              v,w,tramo,vertices_lado_hijo,vertices_lado_menor,verificado_bpa,
+//                                  accidentes_sin_hospital,graves_sin_hospital
 //         bpp_no_dirigido.csv      vertice,nbpp,bajo,padre,tramo_padre,descendientes,articulacion
 //         articulaciones_resumen.csv
 //
@@ -31,6 +32,13 @@
 //       resultados/floyd_<RED>:
 //         tiempos_municipios.csv   matriz de tiempos (minutos) entre los 45 centros municipales
 //         floyd_resumen.csv        tiempos de ejecución, memoria y comprobaciones
+//
+//   Experimentos de T4 (experimentos.hpp); escriben en resultados/experimentos:
+//   aedgrafos cortes [--top N]                E3: corte de los N grupos de tramos más usados (50)
+//   aedgrafos cierres                         E4: cierre de cada hospital
+//   aedgrafos sensibilidad [--factores 0.8,1.2]   E6: velocidades supuestas × factor
+//   aedgrafos escalabilidad [--tamanos 1000,2000,...] [--max-matriz N] [--repeticiones R]
+//                                             E5: tiempo y memoria frente al tamaño
 // =============================================================================
 #include <algorithm>
 #include <chrono>
@@ -48,54 +56,12 @@
 #include "bpa.hpp"
 #include "cfc.hpp"
 #include "dijkstra.hpp"
+#include "experimentos.hpp"
 #include "floyd.hpp"
 #include "grafo.hpp"
+#include "utilidades.hpp"
 
 namespace {
-
-using Reloj = std::chrono::steady_clock;
-
-double msDesde(Reloj::time_point t0) {
-    return std::chrono::duration<double, std::milli>(Reloj::now() - t0).count();
-}
-
-// Lee un CSV del preprocesado como tabla de texto: cabecera -> columna.
-struct TablaCSV {
-    std::map<std::string, int> col;
-    std::vector<std::vector<std::string>> filas;
-    const std::string& at(std::size_t fila, const std::string& nombre) const {
-        auto it = col.find(nombre);
-        if (it == col.end()) throw std::runtime_error("falta la columna " + nombre);
-        return filas.at(fila).at(it->second);
-    }
-};
-
-TablaCSV leerCSV(const std::string& fichero) {
-    std::ifstream f(fichero);
-    if (!f) throw std::runtime_error("no se puede abrir " + fichero);
-    TablaCSV t;
-    std::string linea;
-    std::getline(f, linea);
-    std::vector<std::string> cab = separarCSV(linea);
-    for (int i = 0; i < static_cast<int>(cab.size()); ++i) t.col[cab[i]] = i;
-    while (std::getline(f, linea))
-        if (!linea.empty()) t.filas.push_back(separarCSV(linea));
-    return t;
-}
-
-// Rellena con espacios hasta 'ancho' caracteres visibles (las tildes ocupan 2 bytes en UTF-8).
-std::string ajustar(const std::string& s, std::size_t ancho) {
-    std::size_t visibles = 0;
-    for (unsigned char c : s) if ((c & 0xC0) != 0x80) ++visibles;
-    return s + std::string(ancho > visibles ? ancho - visibles : 0, ' ');
-}
-
-double percentil(std::vector<double> v, double p) {
-    if (v.empty()) return NAN;
-    std::sort(v.begin(), v.end());
-    return v[static_cast<std::size_t>(std::round(p * (v.size() - 1)))];
-}
-
 // -----------------------------------------------------------------------------
 int comandoCFC(const std::string& datos, VersionBpp version) {
     Grafo g = leerGrafo(datos);
@@ -328,19 +294,53 @@ int comandoArticulaciones(const std::string& datos, const std::string& salida, V
               << noPuentesProbados << " probadas\n"
               << "  resultado: " << (todoBien ? "CORRECTO" : "HAY DISCREPANCIAS") << '\n';
 
+    // Experimento E2: accidentes que se quedan sin hospital al cortar cada
+    // puente o cruce (articulaciones.hpp, accidentesSinHospital)
+    std::vector<int> acc(n, 0), gra(n, 0), hos(n, 0);
+    Hospitales hospitales = leerHospitales(datos);
+    Accidentes accidentes = leerAccidentes(datos);
+    for (int v : hospitales.vertice) ++hos[v];
+    for (int i = 0; i < accidentes.numero(); ++i) {
+        ++acc[accidentes.vertice[i]];
+        if (accidentes.gravedad[i] <= 2) ++gra[accidentes.vertice[i]];
+    }
+    DependenciaAccidentes dep = accidentesSinHospital(r, acc, gra, hos);
+    int puentesConPerdidas = 0, articConPerdidas = 0, maxPuente = 0, maxArtic = 0;
+    for (int x : dep.perdidosPuente) { puentesConPerdidas += x > 0; maxPuente = std::max(maxPuente, x); }
+    for (int v = 0; v < n; ++v)
+        if (r.esArticulacion[v]) {
+            articConPerdidas += dep.perdidosArticulacion[v] > 0;
+            maxArtic = std::max(maxArtic, dep.perdidosArticulacion[v]);
+        }
+    int dependientes = 0, gravesDependientes = 0;
+    for (int i = 0; i < accidentes.numero(); ++i)
+        if (dep.dependeDeUnPuente[accidentes.vertice[i]]) {
+            ++dependientes;
+            gravesDependientes += accidentes.gravedad[i] <= 2;
+        }
+    std::cout << "\nE2: accidentes que se quedan sin hospital (" << accidentes.numero() << " accidentes situados)\n"
+              << "  puentes cuyo corte deja accidentes sin hospital:      " << puentesConPerdidas
+              << " (maximo " << maxPuente << " accidentes)\n"
+              << "  cruces (articulaciones) con el mismo efecto:          " << articConPerdidas
+              << " (maximo " << maxArtic << " accidentes)\n"
+              << "  accidentes que dependen de al menos un puente:        " << dependientes << " ("
+              << gravesDependientes << " con fallecidos u hospitalizados)\n";
+
     std::filesystem::create_directories(salida);
     {
         std::ofstream f(salida + "/puntos_articulacion.csv");
-        f << "vertice\n";
-        for (int v = 0; v < n; ++v) if (r.esArticulacion[v]) f << v << '\n';
+        f << "vertice,accidentes_sin_hospital,graves_sin_hospital\n";
+        for (int v = 0; v < n; ++v)
+            if (r.esArticulacion[v])
+                f << v << ',' << dep.perdidosArticulacion[v] << ',' << dep.gravesArticulacion[v] << '\n';
     }
     {
         std::ofstream f(salida + "/puentes.csv");
-        f << "v,w,tramo,vertices_lado_hijo,vertices_lado_menor,verificado_bpa\n";
+        f << "v,w,tramo,vertices_lado_hijo,vertices_lado_menor,verificado_bpa,accidentes_sin_hospital,graves_sin_hospital\n";
         for (std::size_t i = 0; i < r.puentes.size(); ++i) {
             const Puente& p = r.puentes[i];
             f << p.v << ',' << p.w << ',' << p.tramo << ',' << r.descendientes[p.w] << ',' << ladoMenor(p) << ','
-              << static_cast<int>(verificado[i]) << '\n';
+              << static_cast<int>(verificado[i]) << ',' << dep.perdidosPuente[i] << ',' << dep.gravesPuente[i] << '\n';
         }
     }
     {
@@ -361,7 +361,14 @@ int comandoArticulaciones(const std::string& datos, const std::string& salida, V
           << "max_vertices_lado_menor," << maxSeparados << '\n'
           << "puentes_verificados_bpa," << correctos << '\n'
           << "no_puentes_probados," << noPuentesProbados << "\nno_puentes_correctos," << noPuentesCorrectos << '\n'
-          << "tiempo_ms_articulaciones," << msArt << "\ntiempo_ms_verificacion_bpa," << msBpa << '\n';
+          << "tiempo_ms_articulaciones," << msArt << "\ntiempo_ms_verificacion_bpa," << msBpa << '\n'
+          << "accidentes_situados," << accidentes.numero() << '\n'
+          << "puentes_con_accidentes_sin_hospital," << puentesConPerdidas << '\n'
+          << "max_accidentes_sin_hospital_puente," << maxPuente << '\n'
+          << "articulaciones_con_accidentes_sin_hospital," << articConPerdidas << '\n'
+          << "max_accidentes_sin_hospital_articulacion," << maxArtic << '\n'
+          << "accidentes_dependen_de_un_puente," << dependientes << '\n'
+          << "graves_dependen_de_un_puente," << gravesDependientes << '\n';
     }
     std::cout << "\nResultados en " << salida << "/\n";
     return todoBien ? 0 : 3;
@@ -458,18 +465,40 @@ int main(int argc, char** argv) {
     std::string comando = argc > 1 ? argv[1] : "";
     std::string datos = "data/processed", salida = "resultados", version = "ambas", red;
     bool datosDados = false, salidaDada = false;
+    int top = 50, maxMatriz = 4000, repeticiones = 3;
+    std::vector<double> factores{0.8, 1.2};
+    std::vector<int> tamanos{1000, 2000, 4000, 8000, 16000, 32000, 64000};
+    auto lista = [](const std::string& texto) {  // "a,b,c" -> {"a","b","c"}
+        return separarCSV(texto);
+    };
     VersionBpp bpp = VersionBpp::Iterativa;
     for (int i = 2; i < argc; ++i) {
         std::string a = argv[i];
         if (a == "--datos" && i + 1 < argc) { datos = argv[++i]; datosDados = true; }
         else if (a == "--salida" && i + 1 < argc) { salida = argv[++i]; salidaDada = true; }
         else if (a == "--red" && i + 1 < argc) red = argv[++i];
+        else if (a == "--top" && i + 1 < argc) top = std::stoi(argv[++i]);
+        else if (a == "--max-matriz" && i + 1 < argc) maxMatriz = std::stoi(argv[++i]);
+        else if (a == "--repeticiones" && i + 1 < argc) repeticiones = std::stoi(argv[++i]);
+        else if (a == "--factores" && i + 1 < argc) {
+            factores.clear();
+            for (const std::string& x : lista(argv[++i])) factores.push_back(std::stod(x));
+        } else if (a == "--tamanos" && i + 1 < argc) {
+            tamanos.clear();
+            for (const std::string& x : lista(argv[++i])) tamanos.push_back(std::stoi(x));
+        }
         else if (a == "--version" && i + 1 < argc) version = argv[++i];
         else if (a == "--recursiva") bpp = VersionBpp::Recursiva;
     }
     try {
         if (comando == "cfc") return comandoCFC(datos, bpp);
         if (comando == "articulaciones") return comandoArticulaciones(datos, salida, bpp);
+        const std::string salidaExp = salidaDada ? salida : "resultados/experimentos";
+        if (comando == "cortes") return comandoCortes(datos, salidaExp, top);
+        if (comando == "cierres") return comandoCierres(datos, salidaExp);
+        if (comando == "sensibilidad") return comandoSensibilidad(datos, salidaExp, factores);
+        if (comando == "escalabilidad")
+            return comandoEscalabilidad(datos, salidaExp, tamanos, maxMatriz, repeticiones);
         if (comando == "floyd" && !red.empty())
             return comandoFloyd(red, datosDados ? datos : "data/processed/red_" + red + "/reducida",
                                 salidaDada ? salida : "resultados/floyd_" + red);
@@ -482,6 +511,10 @@ int main(int argc, char** argv) {
     std::cerr << "Uso: aedgrafos cfc [--datos DIR] [--recursiva]\n"
                  "     aedgrafos dijkstra [--datos DIR] [--salida DIR] [--version n2|monticulo|ambas]\n"
                  "     aedgrafos articulaciones [--datos DIR] [--salida DIR] [--recursiva]\n"
-                 "     aedgrafos floyd --red F1|F2 [--datos DIR] [--salida DIR]\n";
+                 "     aedgrafos floyd --red F1|F2 [--datos DIR] [--salida DIR]\n"
+                 "     aedgrafos cortes [--top N]\n"
+                 "     aedgrafos cierres\n"
+                 "     aedgrafos sensibilidad [--factores 0.8,1.2]\n"
+                 "     aedgrafos escalabilidad [--tamanos 1000,2000,...] [--max-matriz N] [--repeticiones R]\n";
     return 1;
 }

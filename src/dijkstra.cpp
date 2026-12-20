@@ -56,6 +56,34 @@ ResultadoDijkstra dijkstraN2(const Grafo& g, const std::vector<int>& origenes) {
 }
 
 // -----------------------------------------------------------------------------
+// Versión O(n²) con matriz de costes: el mismo pseudocódigo, con C[v, w] leído
+// de la matriz. Los nodos adyacentes a v son los w con C[v, w] < INFINITO.
+// -----------------------------------------------------------------------------
+ResultadoDijkstra dijkstraMatriz(const std::vector<double>& C, int n, const std::vector<int>& origenes) {
+    const std::size_t N = static_cast<std::size_t>(n);
+    ResultadoDijkstra r;
+    r.D.assign(n, INFINITO);
+    r.P.assign(n, SIN_NODO);
+    std::vector<char> S(n, false);
+    for (int o : origenes) r.D[o] = 0.0;
+    for (int i = 0; i < n; ++i) {
+        int v = SIN_NODO;
+        for (int x = 0; x < n; ++x)
+            if (!S[x] && (v == SIN_NODO || r.D[x] < r.D[v])) v = x;
+        S[v] = true;
+        const double* fila = &C[v * N];
+        for (int w = 0; w < n; ++w) {
+            if (fila[w] == INFINITO) continue;  // w no es adyacente a v
+            if (!S[w] && r.D[v] + fila[w] < r.D[w]) {
+                r.D[w] = r.D[v] + fila[w];
+                r.P[w] = v;
+            }
+        }
+    }
+    return r;
+}
+
+// -----------------------------------------------------------------------------
 // Versión O(a·log n): el mismo algoritmo, cambiando solo cómo se elige v.
 //
 // En lugar de recorrer los n nodos buscando el mínimo D[v], los candidatos se

@@ -5,10 +5,11 @@
 
 #include <queue>
 
-int bpa(const Grafo& g, int v, std::vector<char>& marca, int tramoCortado) {
+int bpa(const Grafo& g, int v, std::vector<char>& marca, int tramoCortado, std::vector<int>* orden) {
     std::queue<int> C;                       // var C: Cola[Nodo]
     marca[v] = 1;                            // marca[v]:= visitado
     C.push(v);                               // InsertaCola (v, C)
+    if (orden) orden->push_back(v);
     int visitados = 1;
     while (!C.empty()) {                     // mientras NOT EsVacíaCola (C)
         const int x = C.front();             // x:= FrenteCola (C)
@@ -19,6 +20,7 @@ int bpa(const Grafo& g, int v, std::vector<char>& marca, int tramoCortado) {
             if (!marca[y]) {                 // si marca[y] == noVisitado
                 marca[y] = 1;
                 C.push(y);
+                if (orden) orden->push_back(y);
                 ++visitados;
             }
         }

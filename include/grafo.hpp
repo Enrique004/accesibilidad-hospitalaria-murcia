@@ -49,6 +49,15 @@ public:
     // de circulación. Se usa para los puntos de articulación y los puentes.
     Grafo noDirigidoPorTramos() const;
 
+    // Subgrafo (apartado 4.1) sin los tramos marcados en 'cortado': se quitan
+    // los arcos de esos tramos en los dos sentidos. Sirve para simular el
+    // corte de una vía (experimento E3).
+    Grafo sinTramos(const std::vector<char>& cortado) const;
+
+    // Subgrafo inducido por 'vertices': esos vértices, renumerados 0..k-1 en
+    // el orden dado, y los arcos que unen dos de ellos (experimento E5).
+    Grafo inducido(const std::vector<int>& vertices) const;
+
 private:
     std::vector<std::vector<Arco>> ady_;
     int numArcos_ = 0;
@@ -58,4 +67,13 @@ private:
 std::vector<std::string> separarCSV(const std::string& linea);
 
 // Lee data/processed/nodos.csv (solo para saber n) y data/processed/arcos.csv.
-Grafo leerGrafo(const std::string& carpeta);
+// factorSupuesta multiplica la velocidad de los arcos cuya velocidad es
+// supuesta (columna velocidad_supuesta = 1: la vía no tiene 'maxspeed' en OSM),
+// así que su tiempo se divide por ese factor (experimento E6). Con 1, los
+// pesos son los de arcos.csv.
+Grafo leerGrafo(const std::string& carpeta, double factorSupuesta = 1.0);
+
+// Matriz de costes C (apartado 4.2.1, diapositivas 20–22): C[i*n + j] es el
+// coste del arco <i, j> (el menor si hay varios) e INFINITO si no hay arco.
+// Ocupa n² reales: solo es viable para grafos pequeños.
+std::vector<double> matrizDeCostes(const Grafo& g);

@@ -11,13 +11,9 @@ ResultadoFloyd floyd(const Grafo& g) {
     ResultadoFloyd r;
     r.n = n;
 
-    // D:= C
-    r.D.assign(N * N, INFINITO);
-    for (int i = 0; i < n; ++i) {
-        r.D[i * N + i] = 0.0;
-        for (const Arco& a : g.adyacentes(i))
-            r.D[i * N + a.destino] = std::min(r.D[i * N + a.destino], a.tiempo);
-    }
+    // D:= C   (con C[i, i] = 0: el camino de un nodo a sí mismo no cuesta nada)
+    r.D = matrizDeCostes(g);
+    for (std::size_t i = 0; i < N; ++i) r.D[i * N + i] = 0.0;
     // P:= 0
     r.P.assign(N * N, SIN_NODO);
 

@@ -23,5 +23,7 @@
 #include "grafo.hpp"
 
 // bpa(v) de los apuntes, sin pasar por el tramo 'tramoCortado' (-1: ninguno).
-// Marca en 'marca' los nodos visitados y devuelve cuántos ha visitado.
-int bpa(const Grafo& g, int v, std::vector<char>& marca, int tramoCortado = -1);
+// Marca en 'marca' los nodos visitados y devuelve cuántos ha visitado. Si se
+// da 'orden', guarda en él los nodos en el orden en que se visitan (E5).
+int bpa(const Grafo& g, int v, std::vector<char>& marca, int tramoCortado = -1,
+        std::vector<int>* orden = nullptr);

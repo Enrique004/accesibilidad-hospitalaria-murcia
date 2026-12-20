@@ -1,7 +1,7 @@
 """T3.2 (Floyd, paso A) — Subred de las vías principales.
 
 Floyd es O(n³) y necesita dos matrices n×n (diapositivas 62–68), así que no
-se puede aplicar a la red completa (n = 102.872: unos 10¹⁵ pasos y 43 GB).
+se puede aplicar a la red completa (n = 102.872: unos 10¹⁵ pasos y unos 127 GB para D y P).
 Se aplica a redes más pequeñas formadas solo por las vías principales
 (config.json, "floyd"):
 

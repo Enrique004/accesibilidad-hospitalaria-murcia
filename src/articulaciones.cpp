@@ -111,3 +111,68 @@ ResultadoArticulaciones puntosDeArticulacion(const Grafo& g, VersionBpp version)
     }
     return r;
 }
+
+DependenciaAccidentes accidentesSinHospital(const ResultadoArticulaciones& r, const std::vector<int>& accidentes,
+                                            const std::vector<int>& graves, const std::vector<int>& hospitales) {
+    const int n = static_cast<int>(r.nbpp.size());
+    // Nodos en orden de nbpp: el padre siempre va antes que sus hijos
+    std::vector<int> porNbpp(n);
+    for (int v = 0; v < n; ++v) porNbpp[r.nbpp[v] - 1] = v;
+
+    // Sumas de cada subárbol (se acumulan de los hijos hacia el padre)
+    std::vector<long long> sa(accidentes.begin(), accidentes.end()), sg(graves.begin(), graves.end()),
+        sh(hospitales.begin(), hospitales.end());
+    for (int k = n - 1; k >= 0; --k) {
+        const int v = porNbpp[k], p = r.padre[v];
+        if (p != SIN_PADRE) { sa[p] += sa[v]; sg[p] += sg[v]; sh[p] += sh[v]; }
+    }
+    std::vector<int> raiz(n);
+    for (int v : porNbpp) raiz[v] = r.padre[v] == SIN_PADRE ? v : raiz[r.padre[v]];
+
+    DependenciaAccidentes d;
+    d.perdidosPuente.assign(r.puentes.size(), 0);
+    d.gravesPuente.assign(r.puentes.size(), 0);
+    d.perdidosArticulacion.assign(n, 0);
+    d.gravesArticulacion.assign(n, 0);
+    std::vector<int> marcaRango(n + 2, 0);  // suma por diferencias sobre los números nbpp
+    auto marcar = [&](int desde, int hasta) {  // nbpp de 'desde' a 'hasta', ambos incluidos
+        if (desde <= hasta) { ++marcaRango[desde]; --marcaRango[hasta + 1]; }
+    };
+
+    // Puentes
+    for (std::size_t i = 0; i < r.puentes.size(); ++i) {
+        const int w = r.puentes[i].w, z = raiz[w];
+        const long long aA = sa[w], gA = sg[w], hA = sh[w];                     // subárbol de w
+        const long long aB = sa[z] - aA, gB = sg[z] - gA, hB = sh[z] - hA;      // resto
+        if (hA == 0) { d.perdidosPuente[i] += aA; d.gravesPuente[i] += gA; marcar(r.nbpp[w], r.nbpp[w] + r.descendientes[w] - 1); }
+        if (hB == 0) {
+            d.perdidosPuente[i] += aB; d.gravesPuente[i] += gB;
+            marcar(r.nbpp[z], r.nbpp[w] - 1);
+            marcar(r.nbpp[w] + r.descendientes[w], r.nbpp[z] + r.descendientes[z] - 1);
+        }
+    }
+    d.dependeDeUnPuente.assign(n, 0);
+    int acumulado = 0;
+    for (int k = 1; k <= n; ++k) {
+        acumulado += marcaRango[k];
+        d.dependeDeUnPuente[porNbpp[k - 1]] = acumulado > 0;
+    }
+
+    // Puntos de articulación
+    std::vector<long long> pa(n, 0), pg(n, 0), ph(n, 0);  // suma de las partes separadas de cada v
+    for (int w = 0; w < n; ++w) {
+        const int v = r.padre[w];
+        if (v == SIN_PADRE || !r.esArticulacion[v]) continue;
+        if (r.padre[v] != SIN_PADRE && r.bajo[w] < r.nbpp[v]) continue;  // w no se separa de v
+        pa[v] += sa[w]; pg[v] += sg[w]; ph[v] += sh[w];
+        if (sh[w] == 0) { d.perdidosArticulacion[v] += sa[w]; d.gravesArticulacion[v] += sg[w]; }
+    }
+    for (int v = 0; v < n; ++v) {
+        if (!r.esArticulacion[v] || r.padre[v] == SIN_PADRE) continue;  // la raíz no tiene «resto»
+        const int z = raiz[v];
+        const long long aR = sa[z] - accidentes[v] - pa[v], gR = sg[z] - graves[v] - pg[v],
+                        hR = sh[z] - hospitales[v] - ph[v];
+        if (hR == 0) { d.perdidosArticulacion[v] += aR; d.gravesArticulacion[v] += gR; }
+    }
+    return d;
+}

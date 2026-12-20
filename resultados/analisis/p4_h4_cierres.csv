@@ -1,0 +1,11 @@
+hospital,area,nombre,accidentes_asignados,extra_media_min,extra_mediana_min,extra_max_min,mas_de_30_min_antes,mas_de_30_min_despues,sin_acceso,tipo
+0,1,HCU Virgen de la Arrixaca,141,2.373,1.906,4.66,2,2,0,Ciudad de Murcia
+1,2,HGU Santa Lucía,11,0.772,0.949,1.147,2,2,0,Resto de la región
+2,2,HGU Santa María del Rosell,91,1.477,1.134,2.871,2,5,0,Resto de la región
+3,3,Hospital Rafael Méndez,108,24.722,30.802,39.678,2,94,0,Resto de la región
+4,4,Hospital Comarcal del Noroeste,30,17.428,17.812,33.244,2,17,0,Resto de la región
+5,5,Hospital Virgen del Castillo,26,19.865,19.709,37.193,2,17,0,Resto de la región
+6,6,HGU J.M. Morales Meseguer,118,0.942,1.047,1.126,2,2,0,Ciudad de Murcia
+7,7,HGU Reina Sofía,15,0.808,0.88,0.88,2,2,0,Ciudad de Murcia
+8,8,HGU Los Arcos del Mar Menor,70,10.084,10.749,15.353,2,2,0,Resto de la región
+9,9,Hospital de la Vega Lorenzo Guirao,54,8.334,7.315,22.209,2,2,0,Resto de la región

@@ -1,0 +1,11 @@
+area,hospital,accidentes,mediana_min,p90_min,max_min,media_min,pct_mas_de_20_min,pct_mas_de_30_min
+4,Hospital Comarcal del Noroeste,30,14.85,22.01,26.4,13.99,26.7,0.0
+3,Hospital Rafael Méndez,108,14.39,26.27,30.02,15.08,30.6,0.9
+5,Hospital Virgen del Castillo,26,12.73,19.33,26.57,12.15,3.8,0.0
+7,HGU Reina Sofía,15,12.25,15.49,15.49,11.77,0.0,0.0
+9,Hospital de la Vega Lorenzo Guirao,54,11.89,16.73,21.49,11.42,1.9,0.0
+2,HGU Santa María del Rosell,91,11.25,22.95,33.75,12.73,15.4,1.1
+1,HCU Virgen de la Arrixaca,141,11.15,19.55,26.37,12.18,9.2,0.0
+6,HGU J.M. Morales Meseguer,118,10.16,19.34,25.07,11.14,8.5,0.0
+2,HGU Santa Lucía,11,7.85,13.34,13.34,8.23,0.0,0.0
+8,HGU Los Arcos del Mar Menor,70,6.33,12.17,14.17,6.7,0.0,0.0

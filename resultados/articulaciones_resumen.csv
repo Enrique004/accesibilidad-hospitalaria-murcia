@@ -10,5 +10,12 @@ max_vertices_lado_menor,332
 puentes_verificados_bpa,14812
 no_puentes_probados,4394
 no_puentes_correctos,4394
-tiempo_ms_articulaciones,17.797
-tiempo_ms_verificacion_bpa,13557.5
+tiempo_ms_articulaciones,14.7455
+tiempo_ms_verificacion_bpa,14295.7
+accidentes_situados,664
+puentes_con_accidentes_sin_hospital,15
+max_accidentes_sin_hospital_puente,3
+articulaciones_con_accidentes_sin_hospital,15
+max_accidentes_sin_hospital_articulacion,3
+accidentes_dependen_de_un_puente,11
+graves_dependen_de_un_puente,1

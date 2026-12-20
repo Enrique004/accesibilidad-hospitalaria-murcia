@@ -56,3 +56,30 @@ constexpr int SIN_PADRE = -1;
 // El grafo debe ser no dirigido: cada arista en las listas de sus dos extremos
 // con el mismo identificador de tramo (Grafo::noDirigidoPorTramos).
 ResultadoArticulaciones puntosDeArticulacion(const Grafo& g, VersionBpp version);
+
+// -----------------------------------------------------------------------------
+// Experimento E2 (P3, H3): accidentes que se quedan sin ningún hospital
+// alcanzable cuando se corta un puente o un punto de articulación.
+//
+// Se usa el árbol de la BPP ya calculado:
+//  - Al cortar el puente (v, w), la componente se parte en dos: el subárbol de
+//    w y el resto. Los accidentes de una parte sin hospital quedan aislados.
+//  - Al eliminar el punto de articulación v, se separan los subárboles de los
+//    hijos w con bajo[w] >= nbpp[v] (todos los hijos si v es la raíz) y queda
+//    el resto de la componente. El hospital o los accidentes situados en el
+//    propio v no cuentan: ese cruce es el que falla.
+//  - Los descendientes de un nodo w tienen números nbpp consecutivos:
+//    de nbpp[w] a nbpp[w] + descendientes[w] - 1 (orden de la BPP). Así se
+//    suman los accidentes y hospitales de cada subárbol sin recorrerlo.
+// Es un análisis del grafo no dirigido: supone que, mientras haya conexión
+// física, se puede llegar al hospital.
+// -----------------------------------------------------------------------------
+struct DependenciaAccidentes {
+    std::vector<int> perdidosPuente, gravesPuente;              // por puente (mismo orden que r.puentes)
+    std::vector<int> perdidosArticulacion, gravesArticulacion;  // por vértice (0 si no es articulación)
+    std::vector<char> dependeDeUnPuente;  // por vértice: queda sin hospital al cortar algún puente
+};
+
+// accidentes[v], graves[v] y hospitales[v]: cuántos hay en el vértice v.
+DependenciaAccidentes accidentesSinHospital(const ResultadoArticulaciones& r, const std::vector<int>& accidentes,
+                                            const std::vector<int>& graves, const std::vector<int>& hospitales);

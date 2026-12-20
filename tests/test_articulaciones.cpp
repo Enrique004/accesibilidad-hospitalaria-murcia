@@ -8,7 +8,10 @@
 //      componentes conexas;
 //    - puentes frente a la definición: al quitar la arista, sus extremos dejan
 //      de estar conectados (comprobado con BPA);
-//    - versión recursiva frente a iterativa.
+//    - versión recursiva frente a iterativa;
+//    - experimento E2: accidentes que quedan sin hospital al cortar cada puente
+//      o eliminar cada punto de articulación, frente a hacerlo de verdad y
+//      buscar con BPA las partes que quedan.
 // =============================================================================
 #include <algorithm>
 #include <cstdlib>
@@ -99,6 +102,45 @@ int main() {
             if (!marca[ext[i].second]) esperados.insert(i);
         }
         comprobar(tramosPuente(ite) == esperados, "aleatorio: puentes = definición");
+
+        // E2: accidentes y hospitales aleatorios en los vértices
+        std::vector<int> acc(n), gra(n), hos(n);
+        for (int v = 0; v < n; ++v) {
+            acc[v] = rng() % 3;
+            gra[v] = acc[v] ? static_cast<int>(rng() % (acc[v] + 1)) : 0;
+            hos[v] = (rng() % 6 == 0) ? 1 : 0;
+        }
+        DependenciaAccidentes dep = accidentesSinHospital(ite, acc, gra, hos);
+        // Suma de accidentes de las partes sin hospital, buscando las partes con BPA
+        auto perdidos = [&](std::vector<char> marca, int tramo, const std::vector<int>& inicios, bool graves) {
+            int total = 0;
+            for (int x : inicios) {
+                if (marca[x]) continue;
+                std::vector<int> parte;
+                bpa(h, x, marca, tramo, &parte);
+                int a2 = 0, h2 = 0;
+                for (int y : parte) { a2 += graves ? gra[y] : acc[y]; h2 += hos[y]; }
+                if (h2 == 0) total += a2;
+            }
+            return total;
+        };
+        bool e2ok = true;
+        for (std::size_t i = 0; i < ite.puentes.size(); ++i) {
+            const Puente& p = ite.puentes[i];
+            std::vector<char> marca(n, 0);
+            e2ok = e2ok && perdidos(marca, p.tramo, {p.w, p.v}, false) == dep.perdidosPuente[i] &&
+                   perdidos(marca, p.tramo, {p.w, p.v}, true) == dep.gravesPuente[i];
+        }
+        for (int v = 0; v < n; ++v) {
+            if (!ite.esArticulacion[v]) { e2ok = e2ok && dep.perdidosArticulacion[v] == 0; continue; }
+            std::vector<char> marca(n, 0);
+            marca[v] = 1;  // el cruce eliminado
+            std::vector<int> vecinos;
+            for (const Arco& a : h.adyacentes(v)) vecinos.push_back(a.destino);
+            e2ok = e2ok && perdidos(marca, -1, vecinos, false) == dep.perdidosArticulacion[v] &&
+                   perdidos(marca, -1, vecinos, true) == dep.gravesArticulacion[v];
+        }
+        comprobar(e2ok, "aleatorio: E2 = cortar de verdad y buscar las partes con BPA");
     }
 
     if (fallos == 0) std::cout << "test_articulaciones: todas las pruebas correctas (ejemplo + 400 grafos aleatorios)\n";
