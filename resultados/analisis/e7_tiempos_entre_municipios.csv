@@ -1,0 +1,46 @@
+municipio,minimo_min,mediana_min,maximo_min,mas_cercano,mas_lejano
+Yecla,20.46,60.07,98.08,Jumilla,Águilas
+Águilas,22.36,59.59,98.89,Lorca,Yecla
+Puerto Lumbreras,10.52,56.34,89.56,Lorca,Yecla
+Mula,4.35,50.14,81.34,Pliego,Yecla
+Calasparra,21.59,49.44,84.52,Bullas,Águilas
+La Unión,11.74,48.69,83.24,Cartagena,Yecla
+San Pedro del Pinatar,5.51,48.52,81.74,San Javier,Yecla
+Moratalla,11.55,47.51,75.32,Caravaca de la Cruz,La Unión
+Jumilla,21.22,47.26,86.99,Yecla,Águilas
+Lorca,10.57,46.41,79.63,Puerto Lumbreras,Yecla
+Los Alcázares,5.96,46.13,81.35,San Javier,Yecla
+Pliego,4.35,45.79,76.99,Mula,Yecla
+Cartagena,11.16,43.34,79.14,La Unión,Yecla
+San Javier,5.45,43.05,76.26,San Pedro del Pinatar,Yecla
+Caravaca de la Cruz,10.98,42.8,67.71,Moratalla,La Unión
+Aledo,8.46,42.61,74.5,Totana,Yecla
+Cehegín,3.59,42.48,67.98,Caravaca de la Cruz,La Unión
+Mazarrón,19.51,40.9,78.28,Alhama de Murcia,Yecla
+Torre Pacheco,7.69,39.02,73.89,Los Alcázares,Yecla
+Bullas,16.44,37.79,72.87,Cehegín,Águilas
+Fuente Álamo de Murcia,14.23,36.94,72.63,Torre Pacheco,Yecla
+Totana,8.99,36.72,69.26,Alhama de Murcia,Yecla
+Fortuna,12.39,35.86,72.99,Archena,Águilas
+Cieza,3.22,35.68,73.8,Abarán,Águilas
+Abanilla,11.16,35.52,71.54,Santomera,Águilas
+Abarán,3.21,33.33,70.76,Cieza,Águilas
+Albudeite,2.22,32.86,63.34,Campos del Río,Águilas
+Blanca,3.18,32.15,69.59,Abarán,Águilas
+Ricote,1.66,31.65,68.68,Ojós,Águilas
+Beniel,6.34,31.26,70.82,Santomera,Águilas
+Campos del Río,2.21,30.64,61.12,Albudeite,Águilas
+Alhama de Murcia,5.23,30.28,61.48,Librilla,Yecla
+Ojós,1.66,29.98,67.02,Ricote,Águilas
+Santomera,6.49,29.54,66.28,Beniel,Águilas
+Ulea,9.14,29.07,66.51,Archena,Águilas
+Villanueva del Río Segura,2.07,27.99,65.02,Archena,Águilas
+Ceutí,0.29,27.45,59.26,Lorquí,Águilas
+Lorquí,0.32,27.17,59.57,Ceutí,Águilas
+Molina de Segura,1.9,26.83,57.3,Alguazas,Águilas
+Librilla,5.83,26.72,56.26,Alhama de Murcia,Yecla
+Murcia,8.43,26.24,59.33,Molina de Segura,Águilas
+Archena,2.04,25.91,63.07,Villanueva del Río Segura,Águilas
+Alguazas,1.52,25.46,56.6,Las Torres de Cotillas,Águilas
+Las Torres de Cotillas,1.49,23.94,55.15,Alguazas,Águilas
+Alcantarilla,5.46,23.64,52.88,Las Torres de Cotillas,Águilas

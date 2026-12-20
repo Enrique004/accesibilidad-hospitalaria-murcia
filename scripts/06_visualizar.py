@@ -23,7 +23,7 @@ Figuras (pregunta o hipótesis de la memoria que ilustra cada una):
   fig08_escalabilidad.png          P5, H5   tiempo de ejecución frente a n
   fig09_sensibilidad.png           E6       efecto de variar un 20 % las velocidades supuestas
   fig10_floyd.png                  P5 (E7)  Floyd frente a n × Dijkstra
-  fig11_tiempos_municipios.png     E7       tiempos entre los centros municipales (red F2)
+  fig11_tiempos_municipios.png     E7       tiempo de cada centro municipal a los otros 44 (red F2)
 
 Uso:  python scripts/06_visualizar.py
       (después de ejecutar las órdenes de aedgrafos; omite lo que no encuentre)
@@ -372,16 +372,37 @@ def main() -> None:
         guardar(fig, "fig10_floyd.png")
 
         r = "F2" if "F2" in redes else redes[0]
-        tm = pd.read_csv(RES / f"floyd_{r}" / "tiempos_municipios.csv", dtype={"ine": str}).set_index("nombre")
-        mat = tm.drop(columns="ine").to_numpy(dtype=float)
-        fig, ax = plt.subplots(figsize=(8.5, 8))
-        im = ax.imshow(mat, cmap=matplotlib.colors.LinearSegmentedColormap.from_list("azul", ["#ffffff", "#cce3fd",
-                       "#519ced", "#1b64be", "#0e3d7e"]))
-        ax.set_xticks(range(len(tm)), tm.index, rotation=90, fontsize=6)
-        ax.set_yticks(range(len(tm)), tm.index, fontsize=6)
-        ax.grid(False)
-        fig.colorbar(im, ax=ax, shrink=0.7, label="Minutos (fila → columna)")
-        ax.set_title(f"E7 · Tiempo mínimo entre centros municipales (Floyd, red {r})")
+        tm = pd.read_csv(RES / f"floyd_{r}" / "tiempos_municipios.csv", dtype={"ine": str})
+        nombre_de = dict(zip(tm.ine, tm.nombre))
+        mat = tm.drop(columns=["ine", "nombre"]).to_numpy(dtype=float)
+        # Para cada municipio, tiempos a los otros 44 (fila de la matriz de Floyd sin la diagonal)
+        filas = []
+        for i, fila in tm.iterrows():
+            otros = np.delete(mat[i], i)
+            destinos = np.delete(np.array(tm.ine), i)
+            filas.append({"municipio": fila.nombre, "minimo_min": otros.min(), "mediana_min": percentil(otros, 0.5),
+                          "maximo_min": otros.max(), "mas_cercano": nombre_de[destinos[otros.argmin()]],
+                          "mas_lejano": nombre_de[destinos[otros.argmax()]]})
+        rango = pd.DataFrame(filas).sort_values("mediana_min", ascending=False).reset_index(drop=True)
+        rango.round(2).to_csv(ANA / "e7_tiempos_entre_municipios.csv", index=False)
+
+        fig, ax = plt.subplots(figsize=(8.5, 10))
+        y = np.arange(len(rango))
+        ax.hlines(y, rango.minimo_min, rango.maximo_min, color="#9dc8f7", linewidth=2.2, zorder=2)
+        ax.scatter(rango.mediana_min, y, s=28, color=AZUL, zorder=3, label="Mediana")
+        ax.scatter(rango.minimo_min, y, s=10, color="#9dc8f7", zorder=3)
+        ax.scatter(rango.maximo_min, y, s=10, color="#9dc8f7", zorder=3)
+        for i, f in rango.iterrows():
+            ax.text(f.maximo_min + 1.5, i, f"{f.mediana_min:.0f} min · más lejos: {f.mas_lejano} ({f.maximo_min:.0f})",
+                    va="center", fontsize=6.5, color=TEXTO_2)
+        ax.set_yticks(y, rango.municipio, fontsize=7)
+        ax.set_ylim(len(rango) - 0.5, -0.5)
+        ax.set_xlim(0, rango.maximo_min.max() * 1.55)
+        ax.set_xlabel("Minutos desde el centro municipal a los otros 44 "
+                      "(línea: del más cercano al más lejano; punto: mediana)")
+        ax.grid(axis="y", visible=False)
+        ax.set_title(f"E7 · Tiempo mínimo desde cada centro municipal al resto (Floyd, red {r})",
+                     fontsize=10)
         guardar(fig, "fig11_tiempos_municipios.png")
 
     mapa_interactivo(nodos, arcos, hosp, acc, puentes, artic)
