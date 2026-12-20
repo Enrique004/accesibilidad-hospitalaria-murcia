@@ -42,6 +42,9 @@ from matplotlib.collections import LineCollection  # noqa: E402
 
 from comun import ruta  # noqa: E402
 
+# Nota: las series de pandas se pasan a matplotlib como arrays de numpy (.to_numpy()), porque
+# algunas combinaciones de versiones (matplotlib 3.5 con pandas 2) no aceptan series en plot().
+
 RES = ruta("resultados")
 PROC = ruta("data/processed")
 FIG = RES / "figuras"
@@ -309,14 +312,14 @@ def main() -> None:
         fig, (ax, ax2) = plt.subplots(1, 2, figsize=(9.5, 4.0), gridspec_kw={"width_ratios": [1.6, 1]})
         for col, nombre, color in series:
             s = e[["n", col]].dropna()
-            ax.plot(s.n, s[col], marker="o", markersize=3.5, linewidth=2, color=color, label=nombre)
+            ax.plot(s.n.to_numpy(), s[col].to_numpy(), marker="o", markersize=3.5, linewidth=2, color=color, label=nombre)
         ax.set_xscale("log"), ax.set_yscale("log")
         ax.set_xlabel("n (vértices del subgrafo, escala logarítmica)")
         ax.set_ylabel("Tiempo (ms, escala logarítmica)")
         ax.legend(frameon=False, fontsize=8)
         ax.set_title("Tiempo de ejecución frente a n")
-        ax2.plot(e.n, e.memoria_listas_mb, marker="o", markersize=3.5, linewidth=2, color=AZUL, label="Listas de adyacencia")
-        ax2.plot(e.n, e.memoria_matriz_mb, marker="o", markersize=3.5, linewidth=2, color=NARANJA,
+        ax2.plot(e.n.to_numpy(), e.memoria_listas_mb.to_numpy(), marker="o", markersize=3.5, linewidth=2, color=AZUL, label="Listas de adyacencia")
+        ax2.plot(e.n.to_numpy(), e.memoria_matriz_mb.to_numpy(), marker="o", markersize=3.5, linewidth=2, color=NARANJA,
                  label="Matriz de adyacencia")
         ax2.set_xscale("log"), ax2.set_yscale("log")
         ax2.set_xlabel("n (escala logarítmica)")
@@ -332,8 +335,8 @@ def main() -> None:
         se.to_csv(ANA / "e6_sensibilidad.csv", index=False)
         fig, ax = plt.subplots(figsize=(7.5, 3.4))
         x = np.arange(len(se))
-        ax.bar(x - 0.18, se.mediana_min, width=0.34, color=AZUL, label="Mediana")
-        ax.bar(x + 0.18, se.p90_min, width=0.34, color=NARANJA, label="P90")
+        ax.bar(x - 0.18, se.mediana_min.to_numpy(), width=0.34, color=AZUL, label="Mediana")
+        ax.bar(x + 0.18, se.p90_min.to_numpy(), width=0.34, color=NARANJA, label="P90")
         for i, r in enumerate(se.itertuples()):
             ax.text(i - 0.18, r.mediana_min, f"{r.mediana_min:.1f}", ha="center", va="bottom", fontsize=8)
             ax.text(i + 0.18, r.p90_min, f"{r.p90_min:.1f}", ha="center", va="bottom", fontsize=8)
@@ -358,8 +361,8 @@ def main() -> None:
         fl.to_csv(ANA / "p5_e7_floyd.csv", index=False)
         fig, ax = plt.subplots(figsize=(7.5, 3.4))
         x = np.arange(len(fl))
-        ax.bar(x - 0.18, fl.ms_floyd / 1000, width=0.34, color=AZUL, label="Floyd O(n³)")
-        ax.bar(x + 0.18, fl.ms_n_dijkstra / 1000, width=0.34, color=NARANJA, label="n × Dijkstra O(a·log n)")
+        ax.bar(x - 0.18, (fl.ms_floyd / 1000).to_numpy(), width=0.34, color=AZUL, label="Floyd O(n³)")
+        ax.bar(x + 0.18, (fl.ms_n_dijkstra / 1000).to_numpy(), width=0.34, color=NARANJA, label="n × Dijkstra O(a·log n)")
         for i, r in enumerate(fl.itertuples()):
             ax.text(i - 0.18, r.ms_floyd / 1000, f"{r.ms_floyd / 1000:.1f} s", ha="center", va="bottom", fontsize=8)
             ax.text(i + 0.18, r.ms_n_dijkstra / 1000, f"{r.ms_n_dijkstra / 1000:.2f} s", ha="center", va="bottom",
@@ -388,10 +391,10 @@ def main() -> None:
 
         fig, ax = plt.subplots(figsize=(8.5, 10))
         y = np.arange(len(rango))
-        ax.hlines(y, rango.minimo_min, rango.maximo_min, color="#9dc8f7", linewidth=2.2, zorder=2)
-        ax.scatter(rango.mediana_min, y, s=28, color=AZUL, zorder=3, label="Mediana")
-        ax.scatter(rango.minimo_min, y, s=10, color="#9dc8f7", zorder=3)
-        ax.scatter(rango.maximo_min, y, s=10, color="#9dc8f7", zorder=3)
+        ax.hlines(y, rango.minimo_min.to_numpy(), rango.maximo_min.to_numpy(), color="#9dc8f7", linewidth=2.2, zorder=2)
+        ax.scatter(rango.mediana_min.to_numpy(), y, s=28, color=AZUL, zorder=3, label="Mediana")
+        ax.scatter(rango.minimo_min.to_numpy(), y, s=10, color="#9dc8f7", zorder=3)
+        ax.scatter(rango.maximo_min.to_numpy(), y, s=10, color="#9dc8f7", zorder=3)
         for i, f in rango.iterrows():
             ax.text(f.maximo_min + 1.5, i, f"{f.mediana_min:.0f} min · más lejos: {f.mas_lejano} ({f.maximo_min:.0f})",
                     va="center", fontsize=6.5, color=TEXTO_2)

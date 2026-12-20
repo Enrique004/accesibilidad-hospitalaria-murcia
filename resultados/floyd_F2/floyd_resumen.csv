@@ -3,8 +3,8 @@ red,F2
 vertices,4900
 arcos,8237
 memoria_mb_D_y_P,274.773
-tiempo_ms_floyd,114275
-tiempo_ms_n_dijkstra,1443.68
+tiempo_ms_floyd,71234
+tiempo_ms_n_dijkstra,1651.55
 matrices_iguales,si
 caminos_municipios_correctos,1980
 caminos_municipios,1980

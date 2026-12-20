@@ -42,6 +42,7 @@ ResultadoDijkstra dijkstraN2(const Grafo& g, const std::vector<int>& origenes) {
         int v = SIN_NODO;
         for (int x = 0; x < n; ++x)
             if (!S[x] && (v == SIN_NODO || r.D[x] < r.D[v])) v = x;
+        if (v == SIN_NODO) break;  // no ocurre (quedan n - i nodos sin escoger); evita un aviso del compilador
         S[v] = true;
         // para cada nodo w adyacente a v hacer ...
         for (const Arco& a : g.adyacentes(v)) {
@@ -70,6 +71,7 @@ ResultadoDijkstra dijkstraMatriz(const std::vector<double>& C, int n, const std:
         int v = SIN_NODO;
         for (int x = 0; x < n; ++x)
             if (!S[x] && (v == SIN_NODO || r.D[x] < r.D[v])) v = x;
+        if (v == SIN_NODO) break;  // no ocurre (quedan n - i nodos sin escoger); evita un aviso del compilador
         S[v] = true;
         const double* fila = &C[v * N];
         for (int w = 0; w < n; ++w) {

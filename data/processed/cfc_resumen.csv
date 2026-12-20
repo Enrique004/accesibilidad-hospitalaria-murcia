@@ -1,9 +1,9 @@
 metrica,valor
-version,recursiva
+version,iterativa
 vertices,102872
 arcos,237092
 componentes,481
 vertices_componente_principal,101896
 vertices_fuera_de_la_principal,976
 componentes_de_un_solo_vertice,273
-tiempo_ms,40.7696
+tiempo_ms,35.8865
