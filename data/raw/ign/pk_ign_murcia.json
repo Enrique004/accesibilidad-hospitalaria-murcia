@@ -1,0 +1,18 @@
+{
+  "descripcion": "Puntos kilométricos de carretera de la provincia de Murcia extraídos de la Información Geográfica de Referencia de Redes de Transporte del IGN",
+  "licencia": "CC BY 4.0 — Redes de Transporte © Instituto Geográfico Nacional",
+  "descarga": "Centro de Descargas del CNIG, familia «Redes de Transporte», provincia de Murcia",
+  "originales": [
+    {
+      "fichero": "RT_MURCIA_gpkg.zip",
+      "bytes": 104233510,
+      "sha256": "10554e9f050267e2472ec6e170261daa2a88a520d735631585db708809bc0701"
+    }
+  ],
+  "capa": "_extraido/RT_MURCIA_gpkg/red_viaria.gpkg:rt_portalpk_p",
+  "criterio": "tipo_porpk = 2 (PK); se descartan 485.857 portales y PK de vías de servicio",
+  "puntos": 4600,
+  "carreteras": 352,
+  "sha256_csv": "ba114cda1ef12ed131a4f8e78419899366a3763d49687de8d8a709cd53b0ced0",
+  "generado": "2026-12-20T18:06:54"
+}

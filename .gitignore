@@ -1,0 +1,16 @@
+# Ejecutables y compilación
+aedgrafos
+aedgrafos.exe
+test_cfc
+test_cfc.exe
+test_dijkstra
+test_dijkstra.exe
+build/
+*.o
+
+# Python
+__pycache__/
+
+# Original del IGN (104 MB, supera el límite de GitHub)
+RT_MURCIA_gpkg.zip
+data/raw/ign/_extraido/
