@@ -1,0 +1,15 @@
+{
+  "red": "F2",
+  "clase_max": 2,
+  "vertices_subred": 16415,
+  "vertices_componente_principal": 15428,
+  "vertices_contraidos": 10528,
+  "vertices_red_reducida": 4900,
+  "arcos_red_reducida": 8237,
+  "municipios": 45,
+  "municipios_vertices_distintos": 45,
+  "dist_municipio_vertice_m": {
+    "mediana": 148.4,
+    "max": 1684.3
+  }
+}

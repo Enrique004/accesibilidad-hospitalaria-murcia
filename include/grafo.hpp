@@ -43,6 +43,12 @@ public:
     // G' tiene el arco <w, v>, con el mismo peso.
     Grafo invertido() const;
 
+    // Grafo NO dirigido de los tramos (memoria, T1.2): una arista por tramo
+    // físico, guardada en las listas de sus dos extremos con el mismo
+    // identificador de tramo. Un corte físico de la vía no depende del sentido
+    // de circulación. Se usa para los puntos de articulación y los puentes.
+    Grafo noDirigidoPorTramos() const;
+
 private:
     std::vector<std::vector<Arco>> ady_;
     int numArcos_ = 0;

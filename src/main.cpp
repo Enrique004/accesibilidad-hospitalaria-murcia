@@ -14,6 +14,23 @@
 //         dijkstra_vertices.csv    vertice,tiempo_s,P,hospital
 //         accidentes_tiempos.csv   un accidente interurbano situado por fila
 //         dijkstra_resumen.csv     tiempos de ejecución y comprobaciones
+//
+//   aedgrafos articulaciones [--datos DIR] [--salida DIR] [--recursiva]
+//       Puntos de articulación y puentes del grafo no dirigido de los tramos
+//       (diapositivas 84–89), y verificación de cada puente con una BPA
+//       (diapositivas 33–36). Escribe en la carpeta de salida:
+//         puntos_articulacion.csv  vertice
+//         puentes.csv              v,w,tramo,vertices_lado_hijo,vertices_lado_menor,verificado_bpa
+//         bpp_no_dirigido.csv      vertice,nbpp,bajo,padre,tramo_padre,descendientes,articulacion
+//         articulaciones_resumen.csv
+//
+//   aedgrafos floyd --red F1|F2 [--datos DIR] [--salida DIR]
+//       Caminos mínimos entre todos los pares de la red reducida (diapositivas
+//       62–68) y comparación con n ejecuciones de Dijkstra (diapositiva 62).
+//       Por defecto lee data/processed/red_<RED>/reducida y escribe en
+//       resultados/floyd_<RED>:
+//         tiempos_municipios.csv   matriz de tiempos (minutos) entre los 45 centros municipales
+//         floyd_resumen.csv        tiempos de ejecución, memoria y comprobaciones
 // =============================================================================
 #include <algorithm>
 #include <chrono>
@@ -27,8 +44,11 @@
 #include <string>
 #include <vector>
 
+#include "articulaciones.hpp"
+#include "bpa.hpp"
 #include "cfc.hpp"
 #include "dijkstra.hpp"
+#include "floyd.hpp"
 #include "grafo.hpp"
 
 namespace {
@@ -237,21 +257,222 @@ int comandoDijkstra(const std::string& datos, const std::string& salida, const s
     return iguales ? 0 : 3;
 }
 
+// -----------------------------------------------------------------------------
+int comandoArticulaciones(const std::string& datos, const std::string& salida, VersionBpp version) {
+    std::cout << std::fixed << std::setprecision(1);
+    std::cout << "=== Puntos de articulacion y puentes (grafo no dirigido de los tramos) ===\n";
+    Grafo g = leerGrafo(datos);
+    Grafo gnd = g.noDirigidoPorTramos();
+    const int n = gnd.numVertices();
+    std::cout << "Grafo no dirigido: n = " << n << " vertices, " << gnd.numArcos() / 2 << " aristas (tramos)\n";
+
+    auto t0 = Reloj::now();
+    ResultadoArticulaciones r = puntosDeArticulacion(gnd, version);
+    const double msArt = msDesde(t0);
+    const int numArt = static_cast<int>(std::count(r.esArticulacion.begin(), r.esArticulacion.end(), 1));
+    std::cout << "BPP " << (version == VersionBpp::Recursiva ? "recursiva" : "iterativa") << " con nbpp y bajo: "
+              << msArt << " ms\n\n"
+              << "Componentes conexas (arboles del bosque): " << r.numArboles << '\n'
+              << "Puntos de articulacion:                   " << numArt << '\n'
+              << "Puentes:                                  " << r.puentes.size() << '\n';
+
+    // Al cortar un puente la componente se parte en dos: el subárbol de w
+    // (descendientes[w]) y el resto. Se informa del lado menor. El tamaño de la
+    // componente es el número de descendientes de la raíz de su árbol; los
+    // nodos se recorren por nbpp creciente, así que el padre va antes que el hijo.
+    std::vector<int> porNbpp(n), raiz(n);
+    for (int v = 0; v < n; ++v) porNbpp[r.nbpp[v] - 1] = v;
+    for (int v : porNbpp) raiz[v] = r.padre[v] == SIN_PADRE ? v : raiz[r.padre[v]];
+    auto ladoMenor = [&](const Puente& p) {
+        return std::min(r.descendientes[p.w], r.descendientes[raiz[p.w]] - r.descendientes[p.w]);
+    };
+    int haciaCallejon = 0, maxSeparados = 0;
+    for (const Puente& p : r.puentes) {
+        if (ladoMenor(p) == 1) ++haciaCallejon;
+        maxSeparados = std::max(maxSeparados, ladoMenor(p));
+    }
+    std::cout << "  separan un unico vertice (callejon sin salida): " << haciaCallejon << '\n'
+              << "  mayor lado separado por un puente (vertices):     " << maxSeparados << "\n\n";
+
+    // Verificación con BPA de TODOS los puentes: sin el tramo del puente, la BPA
+    // desde w alcanza exactamente los descendientes de w y no llega a v.
+    std::cout << "Verificacion con BPA de los " << r.puentes.size() << " puentes ... " << std::flush;
+    t0 = Reloj::now();
+    std::vector<char> marca(n);
+    std::vector<char> verificado(r.puentes.size(), 0);
+    int correctos = 0;
+    for (std::size_t i = 0; i < r.puentes.size(); ++i) {
+        const Puente& p = r.puentes[i];
+        std::fill(marca.begin(), marca.end(), 0);  // BorraMarcas
+        const int alcanzados = bpa(gnd, p.w, marca, p.tramo);
+        verificado[i] = alcanzados == r.descendientes[p.w] && !marca[p.v];
+        correctos += verificado[i];
+    }
+    // Contraprueba: aristas del árbol que NO son puentes. Al cortarlas, la BPA
+    // desde el hijo debe seguir llegando al padre (se prueba una de cada 20).
+    std::vector<char> esPuente(n, 0);
+    for (const Puente& p : r.puentes) esPuente[p.w] = 1;
+    int noPuentesProbados = 0, noPuentesCorrectos = 0, k = 0;
+    for (int w = 0; w < n; ++w) {
+        if (r.padre[w] == SIN_PADRE || esPuente[w] || (k++ % 20) != 0) continue;
+        std::fill(marca.begin(), marca.end(), 0);
+        bpa(gnd, w, marca, r.tramoPadre[w]);
+        ++noPuentesProbados;
+        noPuentesCorrectos += marca[r.padre[w]] ? 1 : 0;
+    }
+    const double msBpa = msDesde(t0);
+    const bool todoBien = correctos == static_cast<int>(r.puentes.size()) && noPuentesCorrectos == noPuentesProbados;
+    std::cout << msBpa << " ms\n"
+              << "  puentes confirmados:                 " << correctos << " de " << r.puentes.size() << '\n'
+              << "  aristas que no son puente, siguen conectadas: " << noPuentesCorrectos << " de "
+              << noPuentesProbados << " probadas\n"
+              << "  resultado: " << (todoBien ? "CORRECTO" : "HAY DISCREPANCIAS") << '\n';
+
+    std::filesystem::create_directories(salida);
+    {
+        std::ofstream f(salida + "/puntos_articulacion.csv");
+        f << "vertice\n";
+        for (int v = 0; v < n; ++v) if (r.esArticulacion[v]) f << v << '\n';
+    }
+    {
+        std::ofstream f(salida + "/puentes.csv");
+        f << "v,w,tramo,vertices_lado_hijo,vertices_lado_menor,verificado_bpa\n";
+        for (std::size_t i = 0; i < r.puentes.size(); ++i) {
+            const Puente& p = r.puentes[i];
+            f << p.v << ',' << p.w << ',' << p.tramo << ',' << r.descendientes[p.w] << ',' << ladoMenor(p) << ','
+              << static_cast<int>(verificado[i]) << '\n';
+        }
+    }
+    {
+        std::ofstream f(salida + "/bpp_no_dirigido.csv");
+        f << "vertice,nbpp,bajo,padre,tramo_padre,descendientes,articulacion\n";
+        for (int v = 0; v < n; ++v)
+            f << v << ',' << r.nbpp[v] << ',' << r.bajo[v] << ',' << r.padre[v] << ',' << r.tramoPadre[v] << ','
+              << r.descendientes[v] << ',' << static_cast<int>(r.esArticulacion[v]) << '\n';
+    }
+    {
+        std::ofstream f(salida + "/articulaciones_resumen.csv");
+        f << "metrica,valor\n"
+          << "version," << (version == VersionBpp::Recursiva ? "recursiva" : "iterativa") << '\n'
+          << "vertices," << n << "\naristas," << gnd.numArcos() / 2 << '\n'
+          << "componentes_conexas," << r.numArboles << '\n'
+          << "puntos_articulacion," << numArt << "\npuentes," << r.puentes.size() << '\n'
+          << "puentes_hacia_callejon," << haciaCallejon << '\n'
+          << "max_vertices_lado_menor," << maxSeparados << '\n'
+          << "puentes_verificados_bpa," << correctos << '\n'
+          << "no_puentes_probados," << noPuentesProbados << "\nno_puentes_correctos," << noPuentesCorrectos << '\n'
+          << "tiempo_ms_articulaciones," << msArt << "\ntiempo_ms_verificacion_bpa," << msBpa << '\n';
+    }
+    std::cout << "\nResultados en " << salida << "/\n";
+    return todoBien ? 0 : 3;
+}
+
+// -----------------------------------------------------------------------------
+int comandoFloyd(const std::string& red, const std::string& datos, const std::string& salida) {
+    std::cout << std::fixed << std::setprecision(1);
+    std::cout << "=== Floyd sobre la red reducida " << red << " (caminos minimos entre todos los pares) ===\n";
+    Grafo g = leerGrafo(datos);
+    const int n = g.numVertices();
+    const double mb = static_cast<double>(n) * n * (sizeof(double) + sizeof(int)) / (1024.0 * 1024.0);
+    std::cout << "Grafo: n = " << n << " vertices, a = " << g.numArcos() << " arcos;  matrices D y P: "
+              << mb << " MB\n\n";
+
+    // Floyd
+    std::cout << "Floyd O(n^3)            (diap. 65)     ... " << std::flush;
+    auto t0 = Reloj::now();
+    ResultadoFloyd f = floyd(g);
+    const double msFloyd = msDesde(t0);
+    std::cout << std::setw(10) << msFloyd << " ms\n";
+
+    // n ejecuciones de Dijkstra, una por origen (diapositiva 62), comparando
+    // cada fila con la de Floyd
+    std::cout << "n x Dijkstra O(a log n) (diap. 61-62)  ... " << std::flush;
+    double msDijkstra = 0.0, difMax = 0.0;
+    bool mismosInfinitos = true;
+    for (int s = 0; s < n; ++s) {
+        t0 = Reloj::now();
+        ResultadoDijkstra r = dijkstraMonticulo(g, {s});
+        msDijkstra += msDesde(t0);
+        for (int j = 0; j < n; ++j) {
+            if (std::isinf(r.D[j]) != std::isinf(f.d(s, j))) { mismosInfinitos = false; continue; }
+            if (!std::isinf(r.D[j])) difMax = std::max(difMax, std::fabs(r.D[j] - f.d(s, j)));
+        }
+    }
+    std::cout << std::setw(10) << msDijkstra << " ms\n";
+    const bool iguales = mismosInfinitos && difMax < 1e-6;
+    std::cout << "Comprobacion: Floyd y n x Dijkstra dan la misma matriz: " << (iguales ? "SI" : "NO")
+              << " (diferencia maxima " << std::scientific << difMax << std::fixed << " s)\n";
+
+    // Centros municipales y reconstrucción de caminos con P (diapositiva 67)
+    TablaCSV mun = leerCSV(datos + "/municipios.csv");
+    const int m = static_cast<int>(mun.filas.size());
+    std::vector<int> vm(m);
+    for (int i = 0; i < m; ++i) vm[i] = std::stoi(mun.at(i, "vertice"));
+    int caminosOk = 0, caminos = 0;
+    for (int a = 0; a < m; ++a)
+        for (int b = 0; b < m; ++b) {
+            if (vm[a] == vm[b]) continue;
+            std::vector<int> c{vm[a]};
+            camino(f, vm[a], vm[b], c);
+            c.push_back(vm[b]);
+            double suma = 0.0;  // coste del camino recorriendo sus arcos
+            for (std::size_t x = 0; x + 1 < c.size(); ++x) {
+                double mejor = INFINITO;
+                for (const Arco& arco : g.adyacentes(c[x]))
+                    if (arco.destino == c[x + 1]) mejor = std::min(mejor, arco.tiempo);
+                suma += mejor;
+            }
+            ++caminos;
+            caminosOk += std::fabs(suma - f.d(vm[a], vm[b])) < 1e-6 ? 1 : 0;
+        }
+    std::cout << "Caminos reconstruidos con P entre centros municipales: " << caminosOk << " de " << caminos
+              << " cuestan exactamente D[i, j]\n";
+
+    std::filesystem::create_directories(salida);
+    {
+        std::ofstream fm(salida + "/tiempos_municipios.csv");
+        fm << "ine,nombre";
+        for (int b = 0; b < m; ++b) fm << ',' << mun.at(b, "ine");
+        fm << '\n' << std::fixed << std::setprecision(2);
+        for (int a = 0; a < m; ++a) {
+            fm << mun.at(a, "ine") << ',' << mun.at(a, "nombre");
+            for (int b = 0; b < m; ++b) fm << ',' << f.d(vm[a], vm[b]) / 60.0;
+            fm << '\n';
+        }
+    }
+    {
+        std::ofstream fr(salida + "/floyd_resumen.csv");
+        fr << "metrica,valor\n" << "red," << red << "\nvertices," << n << "\narcos," << g.numArcos() << '\n'
+           << "memoria_mb_D_y_P," << mb << '\n'
+           << "tiempo_ms_floyd," << msFloyd << "\ntiempo_ms_n_dijkstra," << msDijkstra << '\n'
+           << "matrices_iguales," << (iguales ? "si" : "no") << '\n'
+           << "caminos_municipios_correctos," << caminosOk << "\ncaminos_municipios," << caminos << '\n';
+    }
+    std::cout << "\nResultados en " << salida << "/\n";
+    return iguales && caminosOk == caminos ? 0 : 3;
+}
+
 }  // namespace
 
 int main(int argc, char** argv) {
     std::string comando = argc > 1 ? argv[1] : "";
-    std::string datos = "data/processed", salida = "resultados", version = "ambas";
+    std::string datos = "data/processed", salida = "resultados", version = "ambas", red;
+    bool datosDados = false, salidaDada = false;
     VersionBpp bpp = VersionBpp::Iterativa;
     for (int i = 2; i < argc; ++i) {
         std::string a = argv[i];
-        if (a == "--datos" && i + 1 < argc) datos = argv[++i];
-        else if (a == "--salida" && i + 1 < argc) salida = argv[++i];
+        if (a == "--datos" && i + 1 < argc) { datos = argv[++i]; datosDados = true; }
+        else if (a == "--salida" && i + 1 < argc) { salida = argv[++i]; salidaDada = true; }
+        else if (a == "--red" && i + 1 < argc) red = argv[++i];
         else if (a == "--version" && i + 1 < argc) version = argv[++i];
         else if (a == "--recursiva") bpp = VersionBpp::Recursiva;
     }
     try {
         if (comando == "cfc") return comandoCFC(datos, bpp);
+        if (comando == "articulaciones") return comandoArticulaciones(datos, salida, bpp);
+        if (comando == "floyd" && !red.empty())
+            return comandoFloyd(red, datosDados ? datos : "data/processed/red_" + red + "/reducida",
+                                salidaDada ? salida : "resultados/floyd_" + red);
         if (comando == "dijkstra" && (version == "n2" || version == "monticulo" || version == "ambas"))
             return comandoDijkstra(datos, salida, version);
     } catch (const std::exception& e) {
@@ -259,6 +480,8 @@ int main(int argc, char** argv) {
         return 2;
     }
     std::cerr << "Uso: aedgrafos cfc [--datos DIR] [--recursiva]\n"
-                 "     aedgrafos dijkstra [--datos DIR] [--salida DIR] [--version n2|monticulo|ambas]\n";
+                 "     aedgrafos dijkstra [--datos DIR] [--salida DIR] [--version n2|monticulo|ambas]\n"
+                 "     aedgrafos articulaciones [--datos DIR] [--salida DIR] [--recursiva]\n"
+                 "     aedgrafos floyd --red F1|F2 [--datos DIR] [--salida DIR]\n";
     return 1;
 }

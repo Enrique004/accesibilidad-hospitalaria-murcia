@@ -1,0 +1,14 @@
+metrica,valor
+version,iterativa
+vertices,102872
+aristas,142774
+componentes_conexas,194
+puntos_articulacion,13244
+puentes,14812
+puentes_hacia_callejon,11519
+max_vertices_lado_menor,332
+puentes_verificados_bpa,14812
+no_puentes_probados,4394
+no_puentes_correctos,4394
+tiempo_ms_articulaciones,17.797
+tiempo_ms_verificacion_bpa,13557.5

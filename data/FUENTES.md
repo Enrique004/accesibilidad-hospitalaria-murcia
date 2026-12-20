@@ -11,9 +11,9 @@ Este repositorio utiliza datos públicos de cuatro fuentes. Aquí se indica de d
 | SHA-256 | `5cc59376e99a0f1f037de673703009f2fb7ed029434545511671d4489d43106f` |
 | Licencia | Open Database License (ODbL) 1.0: https://opendatacommons.org/licenses/odbl/ |
 | Atribución | **© colaboradores de OpenStreetMap** — https://www.openstreetmap.org/copyright |
-| Derivados | `processed/nodos.csv`, `processed/arcos.csv`, `processed/nodos_cfc.csv`, `processed/hospitales_osm.csv`, `processed/municipios_osm.csv`, `processed/hospitales.csv` y los ficheros de `resultados/` |
+| Derivados | `processed/nodos.csv`, `processed/arcos.csv`, `processed/nodos_cfc.csv`, `processed/hospitales_osm.csv`, `processed/municipios_osm.csv`, `processed/hospitales.csv`, las redes reducidas de `processed/red_F1/` y `processed/red_F2/`, y los ficheros de `resultados/` |
 
-Las bases de datos derivadas de OpenStreetMap que se incluyen en este repositorio (el grafo en `nodos.csv` y `arcos.csv`) se distribuyen bajo la misma licencia ODbL 1.0.
+Las bases de datos derivadas de OpenStreetMap que se incluyen en este repositorio (el grafo en `nodos.csv` y `arcos.csv`, y las redes reducidas F1 y F2) se distribuyen bajo la misma licencia ODbL 1.0.
 
 ## D2 · Accidentes: Dirección General de Tráfico (DGT)
 

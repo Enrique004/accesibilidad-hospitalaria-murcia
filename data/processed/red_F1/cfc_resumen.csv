@@ -1,0 +1,9 @@
+metrica,valor
+version,iterativa
+vertices,6529
+arcos,8722
+componentes,1380
+vertices_componente_principal,5028
+vertices_fuera_de_la_principal,1501
+componentes_de_un_solo_vertice,1367
+tiempo_ms,0.876267

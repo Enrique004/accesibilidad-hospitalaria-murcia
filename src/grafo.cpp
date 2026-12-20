@@ -15,6 +15,20 @@ Grafo Grafo::invertido() const {
     return g;
 }
 
+Grafo Grafo::noDirigidoPorTramos() const {
+    Grafo g(numVertices());
+    std::vector<char> visto;  // tramos ya insertados (los de doble sentido tienen dos arcos)
+    for (int v = 0; v < numVertices(); ++v)
+        for (const Arco& a : ady_[v]) {
+            if (a.tramo >= static_cast<int>(visto.size())) visto.resize(a.tramo + 1, 0);
+            if (visto[a.tramo]) continue;
+            visto[a.tramo] = 1;
+            g.insertarArco(v, a.destino, a.tiempo, a.tramo);
+            g.insertarArco(a.destino, v, a.tiempo, a.tramo);
+        }
+    return g;
+}
+
 // Separa una línea de un CSV sin comillas.
 std::vector<std::string> separarCSV(const std::string& linea) {
     std::vector<std::string> c;

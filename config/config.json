@@ -36,5 +36,10 @@
     "unclassified":   [50, 4],
     "residential":    [30, 5],  "living_street":  [20, 5],  "road": [30, 5]
   },
-  "maxspeed_valida_kmh": [10, 130]
+  "maxspeed_valida_kmh": [10, 130],
+
+  "floyd": {
+    "_comentario": "Redes reducidas para Floyd (P5, E7): solo las vías de clase <= valor. F1 = autovías y vías rápidas; F2 = F1 + carreteras nacionales. Aprobado en T3.2.",
+    "redes": {"F1": 1, "F2": 2}
+  }
 }
