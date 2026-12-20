@@ -5,6 +5,10 @@ test_cfc
 test_cfc.exe
 test_dijkstra
 test_dijkstra.exe
+test_articulaciones
+test_articulaciones.exe
+test_floyd
+test_floyd.exe
 build/
 *.o
 
@@ -13,7 +17,4 @@ __pycache__/
 
 # Original del IGN (104 MB, supera el límite de GitHub)
 RT_MURCIA_gpkg.zip
-data/raw/ign/_extraido/test_articulaciones
-test_articulaciones.exe
-test_floyd
-test_floyd.exe
+data/raw/ign/_extraido/
