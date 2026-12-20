@@ -13,4 +13,7 @@ __pycache__/
 
 # Original del IGN (104 MB, supera el límite de GitHub)
 RT_MURCIA_gpkg.zip
-data/raw/ign/_extraido/
+data/raw/ign/_extraido/test_articulaciones
+test_articulaciones.exe
+test_floyd
+test_floyd.exe
