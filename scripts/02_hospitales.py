@@ -63,7 +63,7 @@ def main() -> None:
             raise SystemExit(f"{h.Nombre}: el vértice más cercano está a {d:.0f} m")
         filas.append({"area": int(h["Área"]), "nombre": h.Nombre, "vertice": v, "lat": round(lat, 7),
                       "lon": round(lon, 7), "dist_m": round(d, 1), "osm": ref_osm, "referencia": int(h.Referencia)})
-        print(f"  Área {int(h["Área"])}: {h.Nombre:<36} -> vértice {v:>6} a {d:6.1f} m  ({ref_osm})")
+        print(f"  Área {int(h['Área'])}: {h.Nombre:<36} -> vértice {v:>6} a {d:6.1f} m  ({ref_osm})")
 
     if len({f["vertice"] for f in filas}) != len(filas):
         raise SystemExit("Dos hospitales comparten vértice")
